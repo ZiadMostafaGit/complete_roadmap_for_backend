@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Complete 12-Month Backend Mastery Tracker & Project Syllabus</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root {
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f8fafc;
+  --color-background-tertiary: #f1f5f9;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-tertiary: #64748b;
+  --color-border-primary: #cbd5e1;
+  --color-border-secondary: #e2e8f0;
+  --color-border-tertiary: #f1f5f9;
+  --color-primary: #2563eb;
+  --color-primary-light: #eff6ff;
+  --color-primary-hover: #1d4ed8;
+  --color-success: #10b981;
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #a7f3d0;
+  --color-warn: #eab308;
+  --color-warn-bg: #fefbeb;
+  --color-warn-border: #fde047;
+  
+  --border-radius-sm: 6px;
+  --border-radius-md: 10px;
+  --border-radius-lg: 16px;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-background-secondary);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  padding: 1.5rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 2rem;
+}
+
+.header-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.header-sub {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+}
+
+/* ── PROGRESS BANNER ── */
+.progress-banner {
+  background: var(--color-background-primary);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.progress-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-tertiary);
+}
+
+.progress-stats {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.progress-bar-container {
+  height: 10px;
+  background: var(--color-background-tertiary);
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--color-primary);
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+.progress-motivate {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+/* ── CONTROLS & TABS ── */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tb {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border-secondary);
+  border-radius: 30px;
+  cursor: pointer;
+  background: var(--color-background-primary);
+  color: var(--color-text-secondary);
+  transition: all 0.2s ease;
+}
+
+.tb:hover {
+  border-color: var(--color-border-primary);
+  color: var(--color-text-primary);
+}
+
+.tb.on {
+  background: var(--color-text-primary);
+  color: var(--color-background-primary);
+  border-color: var(--color-text-primary);
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--color-border-secondary);
+  font-size: 13px;
+  outline: none;
+  width: 240px;
+  transition: border-color 0.2s ease;
+}
+
+.search-input:focus {
+  border-color: var(--color-primary);
+}
+
+.action-btn {
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--color-border-secondary);
+  background: var(--color-background-primary);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  background: var(--color-background-tertiary);
+  color: var(--color-text-primary);
+}
+
+/* ── SCHEDULE / TRACKER VIEW ── */
+.phase-section {
+  margin-bottom: 2.5rem;
+}
+
+.phase-header {
+  margin-bottom: 1rem;
+}
+
+.phase-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: .03em;
+  margin-bottom: 0.5rem;
+}
+
+.phase-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.phase-desc {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  margin-top: 0.25rem;
+  line-height: 1.5;
+}
+
+.phase-progress-mini {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.phase-progress-mini-bar {
+  width: 100px;
+  height: 6px;
+  background: var(--color-border-secondary);
+  border-radius: 3px;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.phase-progress-mini-fill {
+  height: 100%;
+  background: var(--color-success);
+  width: 0%;
+  transition: width 0.3s;
+}
+
+.weeks-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.week-card {
+  background: var(--color-background-primary);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.week-card.fully-completed {
+  border-color: var(--color-success-border);
+  background: var(--color-success-bg);
+}
+
+.week-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border-tertiary);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+
+.week-card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.week-number {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.week-comp-badge {
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--color-background-tertiary);
+  color: var(--color-text-tertiary);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.week-card.fully-completed .week-comp-badge {
+  background: var(--color-success);
+  color: #fff;
+}
+
+.week-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.task-checkbox-wrapper {
+  margin-top: 2px;
+}
+
+.task-checkbox {
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border-primary);
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+
+.task-content {
+  flex-grow: 1;
+}
+
+.task-label {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-bottom: 3px;
+}
+
+.task-text {
+  font-size: 13px;
+  color: var(--color-text-primary);
+  line-height: 1.45;
+}
+
+.task-item.checked .task-text {
+  text-decoration: line-through;
+  color: var(--color-text-tertiary);
+}
+
+/* ── INTEGRATED BLUEPRINT / INTEL DRAWER ── */
+.intel-toggle {
+  font-size: 11px;
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  padding: 0;
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 500;
+}
+
+.intel-toggle:hover {
+  text-decoration: underline;
+}
+
+.intel-box {
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 0.75rem 1rem;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  display: none;
+}
+
+.intel-box.visible {
+  display: block;
+  animation: slideDown 0.2s ease-out;
+}
+
+.intel-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+  border-bottom: 1px dashed var(--color-border-secondary);
+  padding-bottom: 4px;
+}
+
+/* ── BLUEPRINT DRAWER SPECIFIC ── */
+.blueprint-box {
+  background: var(--color-warn-bg);
+  border: 1px solid var(--color-warn-border);
+  border-radius: var(--border-radius-md);
+  padding: 0.85rem 1.1rem;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  display: none;
+}
+
+.blueprint-box.visible {
+  display: block;
+  animation: slideDown 0.22s ease-out;
+}
+
+.blueprint-header {
+  font-weight: 700;
+  color: #854f08;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.blueprint-section {
+  margin-top: 6px;
+}
+
+.blueprint-section-title {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 2px;
+}
+
+.blueprint-list {
+  padding-left: 15px;
+  margin-top: 3px;
+}
+
+.blueprint-list li {
+  margin-bottom: 3px;
+}
+
+/* ── STUDY NOTES FEATURE ── */
+.week-notes-section {
+  margin-top: 1rem;
+  border-top: 1px solid var(--color-border-tertiary);
+  padding-top: 0.75rem;
+}
+
+.notes-toggle-btn {
+  font-size: 12px;
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.notes-textarea {
+  width: 100%;
+  height: 80px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-sm);
+  font-family: inherit;
+  font-size: 12px;
+  margin-top: 0.5rem;
+  outline: none;
+  resize: vertical;
+  display: none;
+  color: var(--color-text-primary);
+}
+
+.notes-textarea:focus {
+  border-color: var(--color-primary);
+}
+
+.notes-textarea.visible {
+  display: block;
+}
+
+/* ── SITE GRID ── */
+.site-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.site-card {
+  background: var(--color-background-primary);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-lg);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.sh {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sname {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sname a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.sname a:hover {
+  text-decoration: underline;
+}
+
+.sbadge {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.sdesc {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.stags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 3px;
+}
+
+.stag {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 20px;
+  border: 1px solid var(--color-border-tertiary);
+  color: var(--color-text-tertiary);
+  background: var(--color-background-secondary);
+}
+
+.smeta {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+/* ── BOOKS VIEW ── */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+
+.book-card {
+  background: var(--color-background-primary);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-lg);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.bh {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.bsub {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  margin-top: -3px;
+}
+
+.bdesc {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+.bchap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  border-top: 1px solid var(--color-border-tertiary);
+  padding-top: 6px;
+}
+
+.bchap {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.bchap b {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.note-box {
+  background: var(--color-primary-light);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  border-radius: var(--border-radius-md);
+  padding: 0.9rem 1.1rem;
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.note-box b {
+  color: var(--color-primary);
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 768px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-input {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1 class="header-title">12-Month Backend Mastery Tracker & Project Syllabus</h1>
+    <p class="header-sub">An integrated tracking layout detailing computer systems execution (MIT/CMU), production infrastructure, and highly challenging hands-on milestones.</p>
+  </header>
+
+  <!-- ── PROGRESS DASHBOARD ── -->
+  <div class="progress-banner">
+    <div class="progress-header">
+      <span class="progress-title">Overall Curriculum Progress</span>
+      <span class="progress-stats" id="global-stats">0% (0 of 0 tasks)</span>
+    </div>
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" id="global-progress-bar"></div>
+    </div>
+    <div class="progress-motivate" id="progress-message">Curriculum initialized. Click checkboxes as you complete tasks.</div>
+  </div>
+
+  <!-- ── VIEW NAVIGATION ── -->
+  <div class="controls">
+    <div class="tabs" id="tabs"></div>
+    
+    <div class="filter-bar" id="tracker-filters">
+      <input type="text" id="search-box" class="search-input" placeholder="Search syllabus, tech, projects...">
+      <button class="action-btn" onclick="toggleAllWeeks(true)">Expand All</button>
+      <button class="action-btn" onclick="toggleAllWeeks(false)">Collapse All</button>
+      <button class="action-btn" onclick="resetAllState()" style="border-color: rgba(220, 38, 38, 0.2); color: #dc2626;">Reset Progress</button>
+    </div>
+  </div>
+
+  <div id="content"></div>
+</div>
+
+<script>
+const VIEWS = [
+  { id: 'tracker', label: '① Interactive Tracker & Projects' },
+  { id: 'sites', label: '② Resources Directory' },
+  { id: 'books', label: '③ Book Reference & Chapters' },
+];
+
+/* ═══════════════════════════════ DATA SOURCE ═══════════════════════════════ */
+const SITES = [
+  {
+    name: 'boot.dev', url: 'https://boot.dev',
+    role: 'primary — backend & language track',
+    rc: '#2563eb', rb: '#eff6ff',
+    desc: 'Your main interactive learning home for backend technology. Gamified, in-browser coding. Covers Python, Go, SQL, HTTP, Docker, Kubernetes, Linux, Git, DSA, algorithms, cryptography, and more. Every lesson is executed and checked.',
+    tags: ['Python','Go','SQL','Docker','K8s','Linux','Git','HTTP','DSA','Algorithms'],
+    price: 'Paid (~$25/mo or $192/yr)',
+    use: 'Primary daily driver for tech track. Follow the Backend Development path in order.',
+  },
+  {
+    name: 'KodeKloud', url: 'https://kodekloud.com',
+    role: 'primary — DevOps & infra labs',
+    rc: '#059669', rb: '#ecfdf5',
+    desc: 'The best platform for hands-on DevOps. Real browser-based labs with live clusters — not just video. Best for Kubernetes, Docker, Linux, Terraform, CI/CD, Ansible, AWS, Prometheus/Grafana. Structured learning paths with automatic grading.',
+    tags: ['Kubernetes','Docker','Terraform','CI/CD','Linux','AWS','Ansible','Prometheus'],
+    price: 'Paid (~$15/mo) + large free tier',
+    use: 'Use for all infra/DevOps topics. Pair with boot.dev. KodeKloud labs > watching YouTube.',
+  },
+  {
+    name: 'Killercoda', url: 'https://killercoda.com',
+    role: 'supplement — free live labs on demand',
+    rc: '#7c3aed', rb: '#f5f3ff',
+    desc: 'Free browser-based Linux/Kubernetes/Docker lab environments you spin up in seconds. No account needed for many scenarios. Great for practicing a specific thing (RBAC, network policies, PostgreSQL config) without spinning up your own cluster.',
+    tags: ['Kubernetes','Linux','Docker','PostgreSQL','free labs'],
+    price: 'Free (most scenarios)',
+    use: 'Use when you want to test one specific thing fast without your own infra.',
+  },
+  {
+    name: 'roadmap.sh', url: 'https://roadmap.sh',
+    role: 'reference — visual topic maps + resources',
+    rc: '#d97706', rb: '#fffbeb',
+    desc: 'Community-maintained visual roadmaps for every tech track: backend, DevOps, Kubernetes, PostgreSQL, Redis, Kafka, Docker, Linux, Go, Python. Not a course — a structured map of what to learn with links to resources. Use it to audit gaps.',
+    tags: ['PostgreSQL','Redis','Kafka','Go','Docker','Linux','reference'],
+    price: 'Free',
+    use: 'Open it once per phase. Check every topic you haven\'t studied yet. Fill gaps.',
+  },
+  {
+    name: 'PortSwigger Web Security Academy', url: 'https://portswigger.net/web-security',
+    role: 'primary — security labs',
+    rc: '#db2777', rb: '#fdf2f8',
+    desc: 'The most complete free security training that exists. Covers SQL injection, XSS, CSRF, SSRF, IDOR, XXE, race conditions, authentication attacks, access control, web cache poisoning. Every topic has free hands-on labs on a real vulnerable app.',
+    tags: ['SQL injection','XSS','CSRF','SSRF','auth attacks','access control'],
+    price: 'Free',
+    use: 'Do 20–30 labs across phases 2–3. Essential for any senior backend interview.',
+  },
+  {
+    name: 'Confluent Developer', url: 'https://developer.confluent.io',
+    role: 'supplement — Kafka deep learning',
+    rc: '#059669', rb: '#ecfdf5',
+    desc: 'Official Kafka learning from the people who built it. Free courses: Kafka 101, Kafka for Python developers, Schema Registry, Kafka Streams. Pairs with the MIT 6.5840 theory to give you both theory and production Kafka skills.',
+    tags: ['Kafka','Kafka Streams','Schema Registry','event streaming'],
+    price: 'Free',
+    use: 'Use in phase 3 when covering message queues and distributed systems.',
+  },
+  {
+    name: 'Use the Index, Luke', url: 'https://use-the-index-luke.com',
+    role: 'supplement — SQL & indexing mastery',
+    rc: '#2563eb', rb: '#eff6ff',
+    desc: 'The best free resource on database indexing and query optimization. Covers B-tree index internals, index range scans, partial indexes, function-based indexes, joins and indexes, execution plan reading. Language-agnostic but PostgreSQL examples throughout.',
+    tags: ['SQL','indexing','B-tree','query optimization','PostgreSQL'],
+    price: 'Free',
+    use: 'Read chapters as you go through CMU 15-445. Directly improves your production PostgreSQL work.',
+  },
+  {
+    name: 'iximiuz Labs (Ivan Velichko)', url: 'https://labs.iximiuz.com',
+    role: 'supplement — container & Linux internals labs',
+    rc: '#7c3aed', rb: '#f5f3ff',
+    desc: 'Playground for container internals, Kubernetes internals, and Linux networking. Unique — goes deeper than KodeKloud into how containers actually work at the namespace/cgroup/eBPF level. Perfect companion to MIT 6.S081.',
+    tags: ['containers','namespaces','cgroups','eBPF','Linux networking','Kubernetes internals'],
+    price: 'Free tier + paid',
+    use: 'Use in phase 3–4 for container internals. Best site on the internet for this depth.',
+  },
+  {
+    name: 'Neetcode.io', url: 'https://neetcode.io',
+    role: 'primary — problem solving (PS)',
+    rc: '#dc2626', rb: '#fef2f2',
+    desc: 'The most organized LeetCode system. Neetcode 150 covers every interview pattern with video explanations. Neetcode 250 goes deeper. Organized by pattern: arrays, two pointers, sliding window, trees, graphs, DP, backtracking, heaps, intervals.',
+    tags: ['LeetCode','DSA patterns','arrays','graphs','DP','trees','heaps','interviews'],
+    price: 'Free (NeetCode 150) + paid (NeetCode 250)',
+    use: 'Solve 3–5 problems per week throughout all phases. Never stop. This is parallel to everything.',
+  },
+];
+
+const PHASES = [
+  {
+    id: 'p1', label: 'Phase 1 — Systems & Networks Foundation', sub: 'weeks 1–10', tc: '#2563eb', bg: '#eff6ff',
+    desc: 'Build the substrate everything else sits on: OS, networking, and algorithms. You are learning three things simultaneously that reinforce each other—networking explains why sockets work, operating systems explain why networking works, and algorithms develop logical problem solving.',
+    weeks: [
+      {w: '1–2', tech: 'boot.dev → Learn Linux + Learn Git', mit: 'MIT 6.006 Lectures 1–6 (arrays, sorting, hashing)', ps: 'Neetcode: Arrays & Hashing (12 problems)', book: 'DDIA ch.1 — Reliable, Scalable, Maintainable Apps', proj: 'DNS-Engine: Build a CLI DNS resolver using raw UDP sockets in Python. Construct binary payload queries from scratch and parse variable-length DNS responses (A, AAAA records) without standard libraries.'},
+      {w: '3–4', tech: 'boot.dev → Learn Python (complete)', mit: 'MIT 6.006 Lectures 7–12 (trees, BSTs, AVL)', ps: 'Neetcode: Two Pointers + Sliding Window (15 problems)', book: 'DDIA ch.2 — Data Models & Query Languages', proj: 'Port-Sentinel: Construct a concurrent TCP port scanner and high-throughput multi-threaded chunked file transfer server over raw TCP sockets.'},
+      {w: '5–6', tech: 'boot.dev → Learn Shells & Terminals + HTTP clients', mit: 'MIT 6.006 Lectures 13–18 (graphs, BFS/DFS, Dijkstra)', ps: 'Neetcode: Stack + Binary Search (17 problems)', book: 'DDIA ch.3 — Storage & Retrieval (B-trees, LSM)', proj: 'Event-Parser: Implement a single-threaded HTTP parser using non-blocking operating system events (Python `select` or `selectors` / Unix `poll`) that handles concurrent connections without generating active threads.'},
+      {w: '7–8', tech: 'boot.dev → Learn SQL + Learn HTTP servers', mit: 'MIT 6.033 Lectures 1–8 (complexity, modularity, OS)', ps: 'Neetcode: Linked Lists + Trees (20 problems)', book: 'DDIA ch.4 — Encoding & Evolution', proj: 'Core-Server: Implement a custom HTTP/1.1 static file server from scratch. Implement content-routing, thread connection pooling, and client-side validation logic (handling ETags/If-None-Match header caching verification).'},
+      {w: '9–10', tech: 'boot.dev → Build a Blog Aggregator project', mit: 'MIT 6.033 Lectures 9–14 (networking, naming, CDN)', ps: 'Neetcode: Tries + Heap/Priority Queue (15 problems)', book: 'SDv1 ch.1–3 (scale from zero, back-of-envelope, system design interview)', proj: 'MILESTONE 1 (Reverse-Flow): Synthesize previous work into a production-ready TCP Reverse Proxy and Load Balancer in Python. Parse incoming requests, route traffic across multiple mock target servers using Round Robin and Least Connections, execute non-blocking upstream health-checks, and handle keep-alive sockets.'},
+    ]
+  },
+  {
+    id: 'p2', label: 'Phase 2 — Database Internals & Performance Craft', sub: 'weeks 11–22', tc: '#059669', bg: '#ecfdf5',
+    desc: 'Learn the actual tooling of backend engineering—Go, databases, Docker, and authorization—while studying operating system internals (MIT 6.S081 labs) and database system architecture (CMU 15-445). Everything you build now is backed by a system-level understanding.',
+    weeks: [
+      {w: '11–12', tech: 'boot.dev → Learn Go (complete)', mit: 'MIT 6.S081 Lab 1: util + Lab 2: syscalls', ps: 'Neetcode: Graphs (18 problems)', book: 'DDIA ch.5 — Replication', proj: 'Page-Manager: In Go, build a binary data page serializer and memory-mapped file allocator. Write structured schemas (headers, record directories) directly to a fixed-size page binary file.'},
+      {w: '13–14', tech: 'boot.dev → Learn Algorithms (in Go)', mit: 'MIT 6.S081 Lab 3: page tables + Lab 4: traps', ps: 'Neetcode: Advanced Graphs (14 problems)', book: 'DDIA ch.6 — Partitioning', proj: 'B-Index: Build a thread-safe in-memory B+ Tree index in Go. Code insertion, node split/merge algorithms, binary search lookups, and concurrent sequence range scanning.'},
+      {w: '15–16', tech: 'boot.dev → Learn Docker', mit: 'CMU 15-445 Lectures 1–8 (storage, buffer pool, B+ tree)', ps: 'Neetcode: Intervals + Greedy (18 problems)', book: 'DDIA ch.7 — Transactions', proj: 'WAL-Recover: Code an append-only Write-Ahead Log (WAL) and recovery engine in Go. Build mechanism to reconstruct the in-memory state of your index via disk log files on unexpected system shutdowns.'},
+      {w: '17–18', tech: 'KodeKloud → Docker + Linux fundamentals labs', mit: 'CMU 15-445 Project 1 (Buffer Pool Manager in BusTub)', ps: 'Neetcode: 1D Dynamic Programming (22 problems)', book: 'DDIA ch.8 — Trouble with Distributed Systems', proj: 'Pool-Cache: Program a thread-safe Buffer Pool Manager to cache disk pages in memory, utilizing an eviction algorithm like LRU-K or Clock-Pro.'},
+      {w: '19–20', tech: 'boot.dev → Learn Cryptography + build HTTP server project', mit: 'CMU 15-445 Lectures 9–16 (indexes, query execution, joins)', ps: 'Neetcode: 2D DP + Backtracking (20 problems)', book: 'DDIA ch.9 — Consistency and Consensus', proj: 'M-Concurrency: Build a strict Two-Phase Locking (2PL) transaction coordinator or a basic Multi-Version Concurrency Control (MVCC) layout over your memory page layer.'},
+      {w: '21–22', tech: 'PortSwigger → Complete 15 security labs (SQLi, auth, SSRF, XSS)', mit: 'CMU 15-445 Project 2 (B+ Tree index)', ps: 'Neetcode: Bit Manipulation + Math (12 problems)', book: 'SDv1 ch.4–6 (rate limiter, consistent hashing, KV store)', proj: 'MILESTONE 2 (LSM-KV): Synthesize into a Log-Structured Merge (LSM) Key-Value Store in Go. Implement a Memtable (Skiplist), disk-based SSTables, a sparse index, Bloom filters for lookups, an active disk-merge Compaction routine, and instrument with Prometheus + Grafana.'},
+    ]
+  },
+  {
+    id: 'p3', label: 'Phase 3 — Fault-Tolerant Distributed Infrastructures', sub: 'weeks 23–34', tc: '#7c3aed', bg: '#f5f3ff',
+    desc: 'The core distributed systems phase. You will implement the Raft consensus protocol in Go (MIT 6.5840), study distributed databases concurrency control (CMU 15-445), and learn Kafka + Kubernetes in parallel. Concepts in your system design books will click as you implement the core protocols.',
+    weeks: [
+      {w: '23–24', tech: 'KodeKloud → Kubernetes (full path, start)', mit: 'MIT 6.5840 Lectures 1–4 + Lab 1: MapReduce in Go', ps: 'Neetcode: Review weak patterns (20 problems)', book: 'DDIA ch.10 — Batch Processing (MapReduce)', proj: 'Gossip-Sync: Write a dynamic gRPC-based cluster membership manager in Go. Implement UDP gossip heartbeats where servers automatically discover peers and maintain cluster state.'},
+      {w: '25–26', tech: 'KodeKloud → Kubernetes labs (pods, services, deployments, ingress)', mit: 'MIT 6.5840 Lectures 5–8 + Lab 2: Raft part A', ps: 'Neetcode: LeetCode hard x10 (timed)', book: 'DDIA ch.11 — Stream Processing (Kafka, Flink)', proj: 'Raft-Core: Implement Raft Part A (Leader election mechanics, RPC heartbeat ping patterns, and randomized timeout structures).'},
+      {w: '27–28', tech: 'Confluent Developer → Kafka 101 + Kafka for Python', mit: 'MIT 6.5840 Lab 2: Raft part B + C (leader election, log replication)', ps: 'Neetcode: LeetCode hard x10', book: 'SDv1 ch.7–9 (unique ID gen, URL shortener, web crawler)', proj: 'Raft-Log: Complete Raft Parts B & C (Dynamic log replication, state persistency writes, consensus safety checkpoints, and disk commit logic).'},
+      {w: '29–30', tech: 'KodeKloud → CI/CD with GitHub Actions + ArgoCD labs', mit: 'MIT 6.5840 Lab 3: KV store on Raft + Lectures 9–14', ps: 'Neetcode: Weekly contest practice', book: 'SDv1 ch.10–12 (notification, news feed, chat system)', proj: 'Raft-DB: Wrap your Raft consensus cluster with an external API. Follower nodes must correctly proxy write mutations to the current Raft cluster leader.'},
+      {w: '31–32', tech: 'boot.dev → Learn Kubernetes (complete path)', mit: 'CMU 15-445 Project 3 (Query Execution) + Lectures 17–22', ps: 'Neetcode: Weekly contest practice', book: 'SDv2 ch.1–4 (proximity service, nearby friends, Google Maps, distributed message queue)', proj: 'Partition-Chaos: Write an assertion tool to run local network split-brain simulations using Docker and `iptables`. Verify data divergence prevention and post-split recovery.'},
+      {w: '33–34', tech: 'iximiuz Labs → Container internals + Linux networking labs', mit: 'CMU 15-445 Project 4 (Concurrency Control / MVCC)', ps: 'Neetcode: Weekly contest practice', book: 'SDv2 ch.5–8 (metrics monitoring, ad click, hotel reservation, distributed email)', proj: 'MILESTONE 3 (DistriLock): Synthesize into a Distributed Coordination & Lease Service (Consul/ZooKeeper clone). Implement dynamic distributed mutex locking with lease TTLs, cluster configuration watch triggers, deploy on local k3s (Kubernetes), and configure automated GitOps via ArgoCD.'},
+    ]
+  },
+  {
+    id: 'p4', label: 'Phase 4 — High-Throughput Processing & Cloud Scale', sub: 'weeks 35–44', tc: '#d97706', bg: '#fffbeb',
+    desc: 'You now have the academic theory. This phase is about production-grade scale: systems performance engineering, cloud infrastructure provisioning, service observation, and security depths. CMU 15-721 becomes accessible after your work in 15-445 and DDIA.',
+    weeks: [
+      {w: '35–36', tech: 'KodeKloud → Terraform + AWS core labs', mit: 'MIT 6.172 Lectures 1–6 (performance analysis, caches, SIMD)', ps: 'Neetcode: Contest + targeted hard problems', book: 'SDv2 ch.9–12 (S3, real-time gaming, live comments, payment system)', proj: 'VPC-Core: Use Terraform to construct a multi-AZ VPC environment on AWS. Implement isolated subnets, network gateways, secure security groups, and an RDS PostgreSQL instance.'},
+      {w: '37–38', tech: 'KodeKloud → Prometheus + Grafana + OpenTelemetry labs', mit: 'MIT 6.172 Lectures 7–14 (parallel programming, work-stealing)', ps: 'Neetcode: Contest + targeted hard problems', book: 'SDv2 ch.13–16 (stock exchange, distributed job scheduler, code deployer, LSM tree)', proj: 'Proto-Ingest: Construct a fast network deserializer using Google Protocol Buffers (Protobuf). Build a Go handler that ingests metrics streams, optimized via database connection pooling and bulk bulk-insert routines.'},
+      {w: '39–40', tech: 'PortSwigger → 15 additional security labs (IDOR, race conditions, XXE, cache poisoning)', mit: 'MIT 6.858 Lectures 1–8 (OS security, capabilities, sandboxing)', ps: 'Neetcode: Mock interview mode (45 min timed)', book: 'SDv1 review: re-read your 3 weakest chapters', proj: 'Log-Pipeline: Set up Kafka and write a consumer worker group in Go that processes raw device events, manages in-memory window aggregates, and writes structured outputs to PostgreSQL.'},
+      {w: '41–42', tech: 'Use the Index Luke → Read all chapters & apply to your PG system', mit: 'CMU 15-721 Lectures 1–8 (OLAP, columnar database internals, vectorized execution)', ps: 'Neetcode: Mock interview mode', book: 'SDv2: re-read your 3 weakest chapters', proj: 'Gate-Limiter: Build an inline API Gateway Rate Limiter using Redis Cluster and optimized Lua script evaluations to prevent downstream partition spikes.'},
+      {w: '43–44', tech: 'Killercoda → Service mesh (Istio) + eBPF exploration labs', mit: 'CMU 15-721 Lectures 9–16 + Paper review week', ps: 'Neetcode: Mock interview mode', book: 'DDIA ch.12 — Future of Data Systems (final synthesis)', proj: 'MILESTONE 4 (StreamScope): Synthesize into a metrics pipeline. Ingest 10k telemetry packets/sec via ECS Go microservices, process the stream through Kafka, persist to partition-grouped PostgreSQL, and track end-to-end trace propagation with Prometheus, Grafana, OpenTelemetry, and Jaeger.'},
+    ]
+  },
+  {
+    id: 'p5', label: 'Phase 5 — Advanced Architectural Synthesis', sub: 'weeks 45–52', tc: '#db2777', bg: '#fdf2f8',
+    desc: 'Consolidate your systems execution knowledge, establish research-paper reading habits, and target advanced edge-cases with MIT 6.858 security architectures and CMU 15-721 database engines.',
+    weeks: [
+      {w: '45–46', tech: 'boot.dev → Complete remaining paths (cryptography advanced, networking project)', mit: 'MIT 6.858 Lectures 9–16 (web security, hardware security, formal methods)', ps: 'Mock interviews x2/week (90 min sessions, coding + system design)', book: 'Read Dynamo paper + Spanner paper (from Papers We Love)', proj: 'Sync-Engine: Code a multi-region data replication synchronization utility. Resolve concurrent records conflict using conflict-free replicated data types (CRDTs) or the Transactional Outbox pattern.'},
+      {w: '47–48', tech: 'Confluent → Kafka Streams + Schema Registry advanced courses', mit: 'CMU 15-721 Lectures 17–22 (HTAP, self-driving DBs, non-volatile hardware)', ps: 'Mock interviews x2/week', book: 'Read Raft paper + Kafka paper + Bigtable paper', proj: 'Embedding-CDC: Implement a CDC (Change Data Capture) database sync pipeline. Watch PostgreSQL updates and push vector updates to a pgvector vector-search partition store.'},
+      {w: '49–50', tech: 'roadmap.sh audit: check every backend + DevOps topic. Fill identified gaps.', mit: 'Read MIT 6.5840 labs: re-read your Raft implementation & extend it', ps: 'Mock interviews x2/week', book: 'Read Memcached at Facebook + ZooKeeper papers', proj: 'Chaos-Orchestrator: Set up Chaos Mesh on your local cluster and run stress tests. Intentionally inject socket delays, process exits, and database network splits to test failover.'},
+      {w: '51–52', tech: 'Build your capstone project', mit: 'Revisit MIT 6.172 performance labs if not completed', ps: 'Mock interviews x2/week', book: 'Final review: re-read your 5 most dog-eared sections across all 3 books', proj: 'MILESTONE 5 (NexusDispatch Capstone): Build a real-time distributed geographic ride-dispatch engine. Simulates 10k vehicles streaming spatial updates via WebSockets/gRPC. Employs Redis Geospatial + Uber H3 indexing, partitions drivers via geo-clusters, matches passengers via a Go allocation service, manages distributed state using the Saga pattern across databases, and utilizes pgvector search. Deployed on AWS via Kubernetes, Terraform, and a complete CI/CD GitOps workflow.'},
+    ]
+  }
+];
+
+const BOOKS = [
+  {
+    title: 'Designing Data-Intensive Applications',
+    author: 'Martin Kleppmann',
+    badge: 'DDIA', bc: '#2563eb', bb: '#eff6ff',
+    desc: 'Commonly considered an essential backend text. Covers distributed systems concepts through the lens of real-world storage engines. Dense but critical for database internals.',
+    phases: [
+      {phase: 'Phase 1 (wk 1–10)', chapters: 'Ch.1–4: reliability, scale, maintenance; data models; storage engines (B-trees, LSM); encoding'},
+      {phase: 'Phase 2 (wk 11–22)', chapters: 'Ch.5–9: replication, partitioning, transactions, distributed consensus architectures'},
+      {phase: 'Phase 3 (wk 23–34)', chapters: 'Ch.10–11: batch processing (MapReduce), stream processing (Kafka, Flink)'},
+      {phase: 'Phase 4–5 (wk 35–52)', chapters: 'Ch.12: future of data systems (recommended as final reading)'},
+    ]
+  },
+  {
+    title: 'System Design Interview vol.1',
+    author: 'Alex Xu',
+    badge: 'SDv1', bc: '#059669', bb: '#ecfdf5',
+    desc: 'The practical standard for system design interview strategy. Excellent for design blueprints and high-level structural patterns.',
+    phases: [
+      {phase: 'Phase 1 (wk 9–10)', chapters: 'Ch.1–3: scale from zero, back-of-the-envelope calculations, system design interview structure'},
+      {phase: 'Phase 2 (wk 21–22)', chapters: 'Ch.4–6: rate limiters, consistent hashing algorithms, key-value stores'},
+      {phase: 'Phase 3 (wk 27–30)', chapters: 'Ch.7–12: unique ID generation, URL shorteners, web crawlers, chat systems'},
+      {phase: 'Phase 4–5 (wk 35+)', chapters: 'Ch.13–16: search autocompletion, YouTube processing engines, Google Drive APIs'},
+    ]
+  },
+  {
+    title: 'System Design Interview vol.2',
+    author: 'Alex Xu & Sahn Lam',
+    badge: 'SDv2', bc: '#d97706', bb: '#fffbeb',
+    desc: 'Builds upon Volume 1 with granular real-world systems studies and complex operational trade-offs.',
+    phases: [
+      {phase: 'Phase 3 (wk 31–34)', chapters: 'Ch.1–8: proximity engines, nearby friends, Google Maps, messaging queues, telemetry dashboards'},
+      {phase: 'Phase 4 (wk 35–42)', chapters: 'Ch.9–16: S3 storage architecture, gaming leaderboards, billing pipelines, distributed deployment systems'},
+      {phase: 'Phase 5 (wk 45+)', chapters: 'Re-evaluate complex chapters. Sketch and white-board architectural designs independently.'},
+    ]
+  },
+];
+
+/* ═══════════════════════════════ PROJECT SPECIFICATIONS ═══════════════════════════════ */
+const PROJECT_BLUEPRINTS = {
+  'task-p1-0-proj': {
+    title: 'DNS-Engine Query Resolver',
+    architecture: 'Custom binary parser using Python Socket module. Encapsulate UDP DNS frames (header flags, question blocks), dispatch transactions over UDP (port 53) to Cloudflare (1.1.1.1), decode payload fields, parse compression offsets, and display typed result arrays.',
+    challenges: 'Understanding network byte order, bitmasking query flags, parsing DNS compressed pointers, and decoding length-prefixed resource strings.',
+    criteria: 'Resolves raw A, AAAA, and MX addresses with 0 runtime dependencies. Must perfectly match terminal outputs of command line tools like host or dig.'
+  },
+  'task-p1-1-proj': {
+    title: 'Port-Sentinel Server',
+    architecture: 'A multi-threaded binary transfer server combined with a concurrent thread-pool port scanner. The port scanner scans target CIDRs, identifies open ports using non-blocking socket handshakes, and passes results to the transfer node.',
+    challenges: 'Handling partial TCP socket reads/writes, preventing thread exhaustion via custom thread pooling, and structuring consistent frame boundaries for data transfer.',
+    criteria: 'Must scan 1,000 target host sockets in under 5 seconds and perform raw file transfers on custom ports with checksum match verification.'
+  },
+  'task-p1-2-proj': {
+    title: 'Event-Parser Web Engine',
+    architecture: 'A single-threaded, event-driven socket multiplexer using Python `selectors` (mapping directly to system epoll/kqueue under the hood). Keeps connection states in in-memory socket maps, handling IO events asynchronously.',
+    challenges: 'Parsing raw HTTP streams byte-by-byte, managing incomplete HTTP headers, and preserving connection context across multiple event loop cycles.',
+    criteria: 'Successfully serves over 2,000 requests/sec with a single operating system thread without thread-context switches or system bottlenecks.'
+  },
+  'task-p1-3-proj': {
+    title: 'Core-Server Static Web Server',
+    architecture: 'Python TCP listener equipped with a thread pool to manage HTTP connections. Implements strict static routing, path resolution, and RFC-compliant caching headers.',
+    challenges: 'Preventing directory traversal attacks (safely resolving paths relative to target base dir), and calculating correct system ETags.',
+    criteria: 'Must yield HTTP 304 Not Modified when handling matching ETag payloads, reject target escapes outside base directories, and sustain consistent benchmarks.'
+  },
+  'task-p1-4-proj': {
+    title: 'Milestone 1: Reverse-Flow Proxy & Load Balancer',
+    architecture: 'A complete Python reverse proxy system using an event-driven loop. Directs client traffic across a target pool of workers. Evaluates target servers via non-blocking TCP ping threads.',
+    challenges: 'Managing asynchronous socket streaming between downstream client and upstream workers, maintaining keep-alive states, and handling worker node dropouts gracefully.',
+    criteria: 'Distributes traffic dynamically, immediately drops nodes if health-checks fail, and passes raw HTTP stress tests with low connection failure rates.'
+  },
+  'task-p2-0-proj': {
+    title: 'Page-Manager Binary File Engine',
+    architecture: 'Go binary file allocator. Implements fixed-size virtual pages (e.g., 4096 bytes). Structures record directories within pages, encoding data lengths, record offsets, and headers into raw binary buffers.',
+    challenges: 'Writing binary buffers using correct Big-Endian schemas, safely tracking page offsets, and avoiding page fragmentation.',
+    criteria: 'Creates, updates, and deletes arbitrary binary records on disk. Must reload accurate layouts dynamically from a raw disk file on restart.'
+  },
+  'task-p2-1-proj': {
+    title: 'B-Index B+ Tree Engine',
+    architecture: 'Go implementation of a disk-aware B+ Tree. Implements search keys, child-pointer arrays, split/merge mechanisms on node overflows/underflows, and leaf node link pointers.',
+    challenges: 'Allocating and tracking disk page references, coding structural balance changes (balancing split nodes dynamically), and handling concurrent tree reads/writes safely.',
+    criteria: 'Supports multi-threaded point queries and range queries. Must successfully execute sequential range scans across leaves with high thread counts.'
+  },
+  'task-p2-2-proj': {
+    title: 'WAL-Recover Log System',
+    architecture: 'A persistent, sequential, append-only disk writer in Go. Records record insertions, deletions, and updates as serialized operational events before executing them in the main index.',
+    challenges: 'Ensuring absolute log sync speed without blocking main thread workflows (carefully managing disk flushes), and building a parser to reconstruct state.',
+    criteria: 'Must fully rebuild in-memory states from WAL log streams after unexpected application crashes without losing any committed records.'
+  },
+  'task-p2-3-proj': {
+    title: 'Pool-Cache Clock-Pro Buffering Manager',
+    architecture: 'Go manager sitting between raw disk files and active memory. Manages a fixed-size array of frame objects. Evicts pages using an LRU-K or Clock-Pro strategy.',
+    challenges: 'Managing multi-threaded page pinning/unpinning, handling dirty pages (forcing disk updates before eviction), and achieving low mutex contention.',
+    criteria: 'Maintains page-hit rates above 85% on random access mock loads with limited memory frames allocated.'
+  },
+  'task-p2-4-proj': {
+    title: 'M-Concurrency Lock Engine',
+    architecture: 'A lock table tracking read/write locks on resource keys in Go. Implements a Two-Phase Locking (2PL) lock manager with dynamic deadlock detection using wait-for-graphs.',
+    challenges: 'Constructing recursive dependency graphs to trace deadlocks, resolving race conditions on lock acquisition, and ensuring lock upgrades are thread-safe.',
+    criteria: 'Deadlocks are detected and resolved automatically by aborting the youngest transaction, and data reads remain clean under active thread competition.'
+  },
+  'task-p2-5-proj': {
+    title: 'Milestone 2: LSM-KV Log-Structured Storage Engine',
+    architecture: 'Go Key-Value database. Uses a Memtable (Skiplist) for concurrent memory writes, flushing to SSTables on disk once a memory threshold is hit. Includes sparse indices, Bloom filters, and leveled compaction threads.',
+    challenges: 'Designing dynamic merge-compaction processes that merge duplicate key mutations in disk SSTables without blocking standard client read loops.',
+    criteria: 'Sustains throughput benchmarks above 15,000 write ops/sec. Must perform accurate key recoveries, and expose metrics via Prometheus to Grafana.'
+  },
+  'task-p3-0-proj': {
+    title: 'Gossip-Sync Dynamic Peer Node Tracker',
+    architecture: 'gRPC node controller in Go. Uses UDP sockets to broadcast local node state maps, tracking dynamic IP listings of online peers.',
+    challenges: 'Preventing state-map storms, handling packet drops on busy UDP sockets, and achieving rapid, convergence-based peer discovery.',
+    criteria: 'All online nodes in the network converge on the exact same topology mapping within 3 seconds of any network node addition or removal.'
+  },
+  'task-p3-1-proj': {
+    title: 'Raft-Core Cluster Consensus Engine',
+    architecture: 'Go Raft core implementation. Implements Leader, Follower, and Candidate state-machine structures. Manages randomized election timeouts and heartbeat RPC loops.',
+    challenges: 'Correctly implementing election state transitions, handling concurrent votes, and preventing split-brain scenarios with strict quorum checks.',
+    criteria: 'Successfully initiates dynamic leader elections. Candidate nodes must secure a strict majority of peer node votes to claim the leader role.'
+  },
+  'task-p3-2-proj': {
+    title: 'Raft-Log Replication Pipeline',
+    architecture: 'Go state machine that propagates log entries from leader nodes to follower nodes. Leaders track match indices and commit indexes across all followers.',
+    challenges: 'Handling uncommitted follower logs (rolling back uncommitted entries dynamically when a new leader is elected) and ensuring log consistency.',
+    criteria: 'Followers must perfectly replicate the leader’s log. If logs diverge, they must heal and match the leader’s state within 3 heartbeat cycles.'
+  },
+  'task-p3-3-proj': {
+    title: 'Raft-DB Consistency Layer',
+    architecture: 'A gRPC and HTTP client gateway sitting on top of the Raft cluster. When write requests hit follower nodes, they must be proxied to the active leader.',
+    challenges: 'Maintaining precise leader routing, handling leader failures during active requests, and preventing read amplification on status checks.',
+    criteria: 'Provides consistent, non-stale read/write access. Successfully redirects non-leader traffic to the correct active leader.'
+  },
+  'task-p3-4-proj': {
+    title: 'Partition-Chaos Stress Engine',
+    architecture: 'A local chaos orchestration framework in Go. Orchestrates dynamic Docker container network partitions using direct IP routing rules and `iptables` rules.',
+    challenges: 'Avoiding cluster lockouts on master nodes and ensuring consistent, automated recovery after network partition rules are lifted.',
+    criteria: 'Tests verify that the minority partition blocks writes, while the majority partition remains operational. Logs merge seamlessly once the network heals.'
+  },
+  'task-p3-5-proj': {
+    title: 'Milestone 3: DistriLock Consul/ZooKeeper Clone',
+    architecture: 'Consensus-driven coordination and lease engine in Go. Exposes Distributed Mutex locks via a gRPC interface. Features active TTL lease sessions and configuration monitoring.',
+    challenges: 'Handling lease expirations accurately under clock drift, and notifying client watchers in real time when configuration keys are modified.',
+    criteria: 'Locks are immediately freed when lease TTLs expire. Deployed on Kubernetes via ArgoCD with complete CI/CD automation.'
+  },
+  'task-p4-0-proj': {
+    title: 'VPC-Core AWS Infrastructure',
+    architecture: 'Terraform script that provisions an AWS multi-AZ VPC environment. Sets up isolated private subnets, NAT gateways, and an RDS PostgreSQL instance with cross-AZ standby replicas.',
+    challenges: 'Structuring secure routing table bounds, avoiding circular dependency errors, and minimizing NAT gateway costs in non-production environments.',
+    criteria: 'Deploys an isolated VPC. Direct internet access to the database instance must be blocked, and all connection endpoints must resolve successfully.'
+  },
+  'task-p4-1-proj': {
+    title: 'Proto-Ingest Metrics Processor',
+    architecture: 'Go ingestion service. Uses compiled Protocol Buffer definitions to deserialize telemetry payloads, streaming data through database connection pools.',
+    challenges: 'Optimizing memory allocations during heavy deserialization loads, and avoiding database connection starvation under high concurrent write volumes.',
+    criteria: 'Sustains ingestion workloads above 10,000 metrics packets/sec. Exposes real-time latency and database pool saturation metrics.'
+  },
+  'task-p4-2-proj': {
+    title: 'Log-Pipeline Kafka Consumer',
+    architecture: 'High-throughput Kafka worker pool in Go. Consumes raw telemetry logs from Kafka topics, aggregates device metrics over sliding windows, and batch-inserts results.',
+    challenges: 'Configuring precise Kafka consumer offsets, achieving load-balanced parallel message processing, and preventing aggregate write bottlenecks.',
+    criteria: 'Maintains flat consumer offset lag under sustained spikes, handles worker crashes without message loss, and utilizes database transaction batching.'
+  },
+  'task-p4-3-proj': {
+    title: 'Gate-Limiter Rate Gateway',
+    architecture: 'Go reverse-proxy handler integrated with a Redis cluster. Evaluates incoming client tokens against a sliding-window rate limit using optimized Lua scripts.',
+    challenges: 'Executing rate check evaluations with sub-millisecond overhead, and handling Redis cluster communication timeouts gracefully.',
+    criteria: 'Rejects traffic over thresholds with a clean HTTP 429 status code. Must run rate evaluations with under 2ms of latency overhead.'
+  },
+  'task-p4-4-proj': {
+    title: 'Milestone 4: StreamScope Ingestion Pipeline',
+    architecture: 'A high-throughput telemetry ingestion pipeline. Deploys Go microservices on AWS ECS, consuming from Kafka, batching to PostgreSQL, and monitoring performance.',
+    challenges: 'Instrumenting trace propagation across asynchronous boundaries, and fine-tuning Go GC thresholds to support high-throughput packet processing.',
+    criteria: 'Ingests 10,000 packets/sec with zero packet loss. Exposes system health via Prometheus dashboards and Jaeger distributed tracing.'
+  },
+  'task-p5-0-proj': {
+    title: 'Sync-Engine Replication Sync',
+    architecture: 'An outbox replication manager in Go. Captures state adjustments in local outbox tables, broadcasting updates across active regional endpoints.',
+    challenges: 'Resolving concurrent conflict writes across multiple instances, and ensuring exactly-once processing of transaction log records.',
+    criteria: 'Multi-region writes converge to the same consistent state, database records are preserved, and replication sync lag stays under 2 seconds.'
+  },
+  'task-p5-1-proj': {
+    title: 'Embedding-CDC Search Processor',
+    architecture: 'A Change Data Capture database pipeline. Watches PostgreSQL write logs using logical replication slots, sending updates to a pgvector partition store.',
+    challenges: 'Handling fast database write volumes without dropping logical log updates, and generating vector embeddings concurrently without blocking.',
+    criteria: 'Updates to target data are reflected in vector index lookups within 1.5 seconds under active transaction loads.'
+  },
+  'task-p5-2-proj': {
+    title: 'Chaos-Orchestrator Resiliency Harness',
+    architecture: 'An automated testing harness using Chaos Mesh. Injects dynamic system challenges, including target packet losses, pod restarts, and database split-brains.',
+    challenges: 'Safely isolating chaos injection vectors to target development environments, and configuring reliable, automated recovery scripts.',
+    criteria: 'Ensures zero database records are lost or corrupted during active chaos testing, and active cluster failover takes place in under 5 seconds.'
+  },
+  'task-p5-3-proj': {
+    title: 'Milestone 5 (Capstone): NexusDispatch Engine',
+    architecture: 'A real-time distributed ride-matching engine. Simulates 10,000 active vehicles streaming GPS updates via WebSockets, processing records using Uber H3 spatial indexing.',
+    challenges: 'Preventing double-booking of drivers under heavy concurrent matching, and managing cross-region transaction states via the Saga pattern.',
+    criteria: 'Simulates 10k concurrent vehicles with sub-second matching latency, and successfully recovers state during active cluster failover scenarios.'
+  }
+};
+
+/* ═══════════════════════════════ TRACKER LOGIC ═══════════════════════════════ */
+let active = 'tracker';
+let trackerState = {
+  checkedTasks: {}, // taskId -> boolean
+  notes: {}, // weekKey -> text
+  collapsedWeeks: {} // weekKey -> boolean
+};
+
+// Colors mapping
+const C = {
+  tech: '#2563eb', mit: '#1d4ed8', cmu: '#059669', ps: '#dc2626', book: '#d97706', proj: '#d97706',
+  techB: '#eff6ff', mitB: '#eff6ff', cmuB: '#ecfdf5', psB: '#fef2f2', bookB: '#fffbeb', projB: '#fffbeb',
+};
+
+// Initialize app
+function init() {
+  loadTrackerState();
+  buildTabs();
+  renderView();
+  setupEventListeners();
+}
+
+function loadTrackerState() {
+  const data = localStorage.getItem('backend_mastery_tracker_v3');
+  if (data) {
+    try {
+      trackerState = JSON.parse(data);
+      if (!trackerState.checkedTasks) trackerState.checkedTasks = {};
+      if (!trackerState.notes) trackerState.notes = {};
+      if (!trackerState.collapsedWeeks) trackerState.collapsedWeeks = {};
+    } catch(e) {
+      console.warn("Could not load tracking state, using defaults.", e);
+    }
+  }
+}
+
+function saveTrackerState() {
+  localStorage.setItem('backend_mastery_tracker_v3', JSON.stringify(trackerState));
+  updateGlobalProgress();
+}
+
+function setupEventListeners() {
+  const search = document.getElementById('search-box');
+  if (search) {
+    search.addEventListener('input', (e) => {
+      renderTracker(e.target.value.toLowerCase());
+    });
+  }
+}
+
+/* ═══════════════════════════════ MATCH INTELLIGENCE ═══════════════════════════════ */
+function findResourceMatch(text) {
+  const lower = text.toLowerCase();
+  for (let site of SITES) {
+    if (lower.includes(site.name.toLowerCase())) {
+      return { type: 'site', data: site };
+    }
+  }
+  for (let book of BOOKS) {
+    if (lower.includes(book.badge.toLowerCase())) {
+      return { type: 'book', data: book };
+    }
+  }
+  return null;
+}
+
+/* ═══════════════════════════════ RENDER FUNCTIONS ═══════════════════════════════ */
+function buildTabs() {
+  const t = document.getElementById('tabs');
+  t.innerHTML = '';
+  VIEWS.forEach(v => {
+    const b = document.createElement('button');
+    b.className = 'tb' + (v.id === active ? ' on' : '');
+    b.textContent = v.label;
+    b.onclick = () => {
+      active = v.id;
+      document.querySelectorAll('.tb').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      
+      const filterBar = document.getElementById('tracker-filters');
+      if (active === 'tracker') {
+        filterBar.style.display = 'flex';
+      } else {
+        filterBar.style.display = 'none';
+      }
+      renderView();
+    };
+    t.appendChild(b);
+  });
+}
+
+function renderView() {
+  if (active === 'tracker') {
+    renderTracker();
+  } else if (active === 'sites') {
+    renderSitesView();
+  } else {
+    renderBooksView();
+  }
+}
+
+// Global calculations
+function updateGlobalProgress() {
+  let totalTasks = 0;
+  let checkedCount = 0;
+
+  PHASES.forEach((p, pIdx) => {
+    p.weeks.forEach((w, wIdx) => {
+      const taskKeys = ['tech', 'mit', 'ps', 'book', 'proj'];
+      taskKeys.forEach(key => {
+        if (w[key] && w[key].trim() !== '') {
+          totalTasks++;
+          const id = `task-${p.id}-${wIdx}-${key}`;
+          if (trackerState.checkedTasks[id]) {
+            checkedCount++;
+          }
+        }
+      });
+    });
+  });
+
+  const percentage = totalTasks > 0 ? Math.round((checkedCount / totalTasks) * 100) : 0;
+  
+  const statsEl = document.getElementById('global-stats');
+  const barFillEl = document.getElementById('global-progress-bar');
+  const motivateEl = document.getElementById('progress-message');
+
+  if (statsEl && barFillEl && motivateEl) {
+    statsEl.textContent = `${percentage}% (${checkedCount} of ${totalTasks} objectives)`;
+    barFillEl.style.width = `${percentage}%`;
+    
+    if (percentage === 0) {
+      motivateEl.textContent = "Every system begins with a single line of execution. Check off your first task below.";
+    } else if (percentage < 25) {
+      motivateEl.textContent = "Building fundamentals. Phase 1 substrate established. Keep coding.";
+    } else if (percentage < 50) {
+      motivateEl.textContent = "Backend craft growing. Databases and kernel internals taking shape.";
+    } else if (percentage < 75) {
+      motivateEl.textContent = "Distributed systems active. Consensus engines and queue topologies integrated.";
+    } else if (percentage < 100) {
+      motivateEl.textContent = "Enterprise scale optimized. You are approaching structural systems mastery.";
+    } else {
+      motivateEl.textContent = "Congratulations. Syllabus completed. You are ready to build at absolute scale.";
+    }
+  }
+
+  // Update mini phase progress indicators if rendered
+  PHASES.forEach(p => {
+    let pTotal = 0;
+    let pChecked = 0;
+    p.weeks.forEach((w, wIdx) => {
+      const taskKeys = ['tech', 'mit', 'ps', 'book', 'proj'];
+      taskKeys.forEach(key => {
+        if (w[key] && w[key].trim() !== '') {
+          pTotal++;
+          const id = `task-${p.id}-${wIdx}-${key}`;
+          if (trackerState.checkedTasks[id]) pChecked++;
+        }
+      });
+    });
+    
+    const pPercentage = pTotal > 0 ? Math.round((pChecked / pTotal) * 100) : 0;
+    const miniBar = document.getElementById(`mini-fill-${p.id}`);
+    const miniText = document.getElementById(`mini-text-${p.id}`);
+    if (miniBar && miniText) {
+      miniBar.style.width = `${pPercentage}%`;
+      miniText.textContent = `${pPercentage}% complete`;
+    }
+  });
+}
+
+function renderTracker(searchFilter = '') {
+  const content = document.getElementById('content');
+  let html = `
+    <div class="note-box">
+      <b>Interactive tracker functionality:</b> Check items off as you finish them. Click a week's header to collapse/expand. Expand notes at the bottom of any week to save links, terminal output, or architectural logs. <i>Resource Intel</i> matches will display optimal usage strategy directly under tasks.
+    </div>
+  `;
+
+  PHASES.forEach((p, pIdx) => {
+    let phaseMatchesSearch = false;
+    let weeksHtml = '';
+
+    p.weeks.forEach((w, wIdx) => {
+      const idPrefix = `task-${p.id}-${wIdx}`;
+      const weekKey = `${p.id}-w-${w.w}`;
+      const isCollapsed = trackerState.collapsedWeeks[weekKey] || false;
+      
+      const tasksList = [];
+      const keys = [
+        { key: 'tech', label: 'Tech Track', c: C.tech, b: C.techB },
+        { key: 'mit', label: 'Theory / Course', c: C.mit, b: C.mitB },
+        { key: 'ps', label: 'Problem Solving', c: C.ps, b: C.psB },
+        { key: 'book', label: 'Reading', c: C.book, b: C.bookB },
+        { key: 'proj', label: 'Hands-on Project', c: C.proj, b: C.projB }
+      ];
+
+      let weekCheckedCount = 0;
+      let weekTotalCount = 0;
+
+      keys.forEach(tk => {
+        const text = w[tk.key];
+        if (text && text.trim() !== '') {
+          weekTotalCount++;
+          const taskId = `${idPrefix}-${tk.key}`;
+          const isChecked = trackerState.checkedTasks[taskId] || false;
+          if (isChecked) weekCheckedCount++;
+
+          // Match generic resources (Sites/Books)
+          const match = findResourceMatch(text);
+          let matchHtml = '';
+          if (match) {
+            const resId = `res-intel-${taskId}`;
+            matchHtml = `
+              <button class="intel-toggle" onclick="toggleIntel('${resId}', event)">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                Resource Intel
+              </button>
+              <div id="${resId}" class="intel-box">
+                <div class="intel-header">
+                  <span>${match.data.name || match.data.title} (${match.data.badge || 'Resource'})</span>
+                  <span style="color:var(--color-primary);">${match.data.price || 'Free Resource'}</span>
+                </div>
+                <div><b>Primary Role:</b> ${match.data.role || match.data.desc}</div>
+                <div style="margin-top: 4px;"><b>Syllabus Advice:</b> ${match.data.use || 'Follow assigned reading schedules alongside active coding tracks.'}</div>
+              </div>
+            `;
+          }
+
+          // Match custom deep project blueprints
+          let blueprintHtml = '';
+          if (tk.key === 'proj' && PROJECT_BLUEPRINTS[taskId]) {
+            const bp = PROJECT_BLUEPRINTS[taskId];
+            const bpId = `bp-spec-${taskId}`;
+            blueprintHtml = `
+              <button class="intel-toggle" style="color: #b45309;" onclick="toggleIntel('${bpId}', event)">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle; stroke: #b45309;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                Project Blueprint Spec
+              </button>
+              <div id="${bpId}" class="blueprint-box">
+                <div class="blueprint-header">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="stroke:#854f08;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  Architecture Specification: ${bp.title}
+                </div>
+                <div class="blueprint-section">
+                  <div class="blueprint-section-title">Expected Architecture:</div>
+                  <div style="color: var(--color-text-secondary);">${bp.architecture}</div>
+                </div>
+                <div class="blueprint-section">
+                  <div class="blueprint-section-title">Hard Challenges & Edge Cases:</div>
+                  <div style="color: var(--color-text-secondary);">${bp.challenges}</div>
+                </div>
+                <div class="blueprint-section">
+                  <div class="blueprint-section-title">Validation & Verification:</div>
+                  <div style="color: var(--color-text-secondary);">${bp.criteria}</div>
+                </div>
+              </div>
+            `;
+          }
+
+          tasksList.push({
+            id: taskId,
+            label: tk.label,
+            text: text,
+            isChecked: isChecked,
+            color: tk.c,
+            bg: tk.b,
+            matchHtml: matchHtml,
+            blueprintHtml: blueprintHtml
+          });
+        }
+      });
+
+      const isFullyCompleted = (weekTotalCount > 0 && weekCheckedCount === weekTotalCount);
+      const isVisibleBySearch = !searchFilter || 
+        w.tech.toLowerCase().includes(searchFilter) ||
+        w.mit.toLowerCase().includes(searchFilter) ||
+        w.ps.toLowerCase().includes(searchFilter) ||
+        w.book.toLowerCase().includes(searchFilter) ||
+        w.proj.toLowerCase().includes(searchFilter);
+
+      if (isVisibleBySearch) {
+        phaseMatchesSearch = true;
+      }
+
+      const noteText = trackerState.notes[weekKey] || '';
+      const notesVisible = noteText !== '';
+
+      weeksHtml += `
+        <div class="week-card ${isFullyCompleted ? 'fully-completed' : ''}" 
+             id="card-${weekKey}" 
+             style="display: ${isVisibleBySearch ? 'block' : 'none'};">
+          <div class="week-card-header" onclick="toggleWeekCollapse('${weekKey}')">
+            <div class="week-card-title-group">
+              <span class="week-number">Weeks ${w.w}</span>
+              <span class="week-comp-badge" id="badge-${weekKey}">${weekCheckedCount}/${weekTotalCount} Complete</span>
+            </div>
+            <div style="font-size: 11px; color: var(--color-text-tertiary);">
+              ${isCollapsed ? '▼ Expand' : '▲ Collapse'}
+            </div>
+          </div>
+          
+          <div class="week-card-content" id="content-${weekKey}" style="display: ${isCollapsed ? 'none' : 'block'};">
+            <div class="week-tasks">
+              ${tasksList.map(t => `
+                <div class="task-item ${t.isChecked ? 'checked' : ''}" id="item-${t.id}">
+                  <div class="task-checkbox-wrapper">
+                    <input type="checkbox" 
+                           class="task-checkbox" 
+                           id="${t.id}" 
+                           ${t.isChecked ? 'checked' : ''} 
+                           onchange="handleTaskToggle('${t.id}', '${weekKey}')">
+                  </div>
+                  <div class="task-content">
+                    <span class="task-label" style="background:${t.bg}; color:${t.color}">${t.label}</span>
+                    <div class="task-text">${t.text}</div>
+                    ${t.matchHtml}
+                    ${t.blueprintHtml}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- WEEKLY INTEGRATED NOTES -->
+            <div class="week-notes-section">
+              <button class="notes-toggle-btn" onclick="toggleWeekNotes('${weekKey}', event)">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                ${notesVisible ? 'Close & Save Notes' : 'Open Notes / Logs'}
+              </button>
+              <textarea class="notes-textarea ${notesVisible ? 'visible' : ''}" 
+                        id="notes-${weekKey}" 
+                        placeholder="Log configuration hurdles, record database schemas, or list systems engineering terms to review..."
+                        oninput="saveWeekNotes('${weekKey}', this.value)">${noteText}</textarea>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    if (searchFilter === '' || phaseMatchesSearch) {
+      html += `
+        <div class="phase-section">
+          <div class="phase-header">
+            <span class="phase-badge" style="background:${p.bg};color:${p.tc}">${p.label} · ${p.sub}</span>
+            <div class="phase-desc">${p.desc}</div>
+            <div class="phase-progress-mini">
+              <div class="phase-progress-mini-bar">
+                <div class="phase-progress-mini-fill" id="mini-fill-${p.id}"></div>
+              </div>
+              <span id="mini-text-${p.id}">0% complete</span>
+            </div>
+          </div>
+          <div class="weeks-container">
+            ${weeksHtml}
+          </div>
+        </div>
+      `;
+    }
+  });
+
+  content.innerHTML = html;
+  updateGlobalProgress();
+}
+
+function renderSitesView() {
+  const content = document.getElementById('content');
+  let h = `<div class="note-box">
+    <b>Recommended tooling:</b> boot.dev serves as your primary language and backend interface engine. KodeKloud targets active environment configurations, while Killercoda offers isolated playgrounds. PortSwigger handles production-grade exploitation models. Use reference documentation maps to evaluate any knowledge holes.
+  </div>`;
+  h += `<div class="site-grid">`;
+  SITES.forEach(s => {
+    h += `<div class="site-card">
+      <div class="sh">
+        <div class="sname"><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></div>
+        <span class="sbadge" style="background:${s.rb};color:${s.rc}">${s.role.split('—')[0].trim()}</span>
+      </div>
+      <div class="smeta">${s.role.split('—')[1]?.trim() || ''} · ${s.price}</div>
+      <div class="sdesc">${s.desc}</div>
+      <div class="stags">${s.tags.map(t => `<span class="stag">${t}</span>`).join('')}</div>
+      <div class="smeta" style="color:var(--color-text-secondary); margin-top:5px;">
+        <b style="color:var(--color-text-primary)">Optimal integration:</b> ${s.use}
+      </div>
+    </div>`;
+  });
+  h += `</div>`;
+  content.innerHTML = h;
+}
+
+function renderBooksView() {
+  const content = document.getElementById('content');
+  let h = `<div class="note-box">
+    <b>Reading Cadence:</b> To stay aligned with the 12-month timeline, aim for 10–15 pages per study day. Designing Data-Intensive Applications (DDIA) serves as your primary theory manual, while System Design (SD) Volumes 1 & 2 transition those principles into target blueprints for interviews and engineering audits.
+  </div>`;
+  h += `<div class="book-grid">`;
+  BOOKS.forEach(b => {
+    h += `<div class="book-card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+        <div class="bh">${b.title}</div>
+        <span class="sbadge" style="background:${b.bb};color:${b.bc}">${b.badge}</span>
+      </div>
+      <div class="bsub">${b.author}</div>
+      <div class="bdesc">${b.desc}</div>
+      <div class="bchap-list">
+        ${b.phases.map(ph => `<div class="bchap"><b>${ph.phase}:</b> ${ph.chapters}</div>`).join('')}
+      </div>
+    </div>`;
+  });
+  h += `</div>`;
+  content.innerHTML = h;
+}
+
+/* ═══════════════════════════════ INTERACTIVE STATE ACTIONS ═══════════════════════════════ */
+function handleTaskToggle(taskId, weekKey) {
+  const checkbox = document.getElementById(taskId);
+  const taskItem = document.getElementById(`item-${taskId}`);
+  
+  if (checkbox) {
+    trackerState.checkedTasks[taskId] = checkbox.checked;
+    
+    if (checkbox.checked) {
+      taskItem.classList.add('checked');
+    } else {
+      taskItem.classList.remove('checked');
+    }
+    
+    saveTrackerState();
+    updateWeekStats(weekKey);
+  }
+}
+
+function updateWeekStats(weekKey) {
+  const card = document.getElementById(`card-${weekKey}`);
+  const badge = document.getElementById(`badge-${weekKey}`);
+  if (!card) return;
+
+  const checkboxes = card.querySelectorAll('.task-checkbox');
+  let checkedCount = 0;
+  checkboxes.forEach(c => { if (c.checked) checkedCount++; });
+
+  badge.textContent = `${checkedCount}/${checkboxes.length} Complete`;
+
+  if (checkboxes.length > 0 && checkedCount === checkboxes.length) {
+    card.classList.add('fully-completed');
+  } else {
+    card.classList.remove('fully-completed');
+  }
+}
+
+function toggleIntel(id, event) {
+  event.stopPropagation();
+  const el = document.getElementById(id);
+  if (el) {
+    el.classList.toggle('visible');
+  }
+}
+
+function toggleWeekCollapse(weekKey) {
+  const el = document.getElementById(`content-${weekKey}`);
+  if (el) {
+    const isNowHidden = el.style.display !== 'none';
+    el.style.display = isNowHidden ? 'none' : 'block';
+    trackerState.collapsedWeeks[weekKey] = isNowHidden;
+    saveTrackerState();
+    
+    // Update the visual state indicator
+    renderTracker(document.getElementById('search-box').value.toLowerCase());
+  }
+}
+
+function toggleAllWeeks(expand) {
+  PHASES.forEach(p => {
+    p.weeks.forEach(w => {
+      const weekKey = `${p.id}-w-${w.w}`;
+      trackerState.collapsedWeeks[weekKey] = !expand;
+    });
+  });
+  saveTrackerState();
+  renderTracker(document.getElementById('search-box').value.toLowerCase());
+}
+
+function toggleWeekNotes(weekKey, event) {
+  event.stopPropagation();
+  const el = document.getElementById(`notes-${weekKey}`);
+  if (el) {
+    el.classList.toggle('visible');
+    if (el.classList.contains('visible')) {
+      el.focus();
+    }
+  }
+}
+
+function saveWeekNotes(weekKey, val) {
+  trackerState.notes[weekKey] = val;
+  saveTrackerState();
+}
+
+function resetAllState() {
+  const confirmation = confirm("This action will reset your checkmarks, weekly notes, and timeline progression. Would you like to proceed?");
+  if (confirmation) {
+    trackerState = { checkedTasks: {}, notes: {}, collapsedWeeks: {} };
+    saveTrackerState();
+    const search = document.getElementById('search-box');
+    if (search) search.value = '';
+    renderTracker();
+  }
+}
+
+// Global initialization
+window.onload = init;
+</script>
+</body>
+</html>
