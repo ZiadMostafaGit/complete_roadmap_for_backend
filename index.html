@@ -101,6 +101,75 @@ header { margin-bottom: 2rem; }
 .task-text { font-size: 13px; color: var(--color-text-primary); line-height: 1.45; }
 .task-item.checked .task-text { text-decoration: line-through; color: var(--color-text-tertiary); }
 
+/* ── UI ROAD / PARALLEL LANE STYLES ── */
+.mastery-lane {
+  margin-top: 1.25rem;
+  border-top: 1px dashed var(--color-border-primary);
+  padding-top: 1.25rem;
+}
+.mastery-lane-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mastery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+@media(min-width: 768px) {
+  .mastery-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.mastery-card-item {
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 0.85rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+.mastery-card-item:hover {
+  border-color: var(--color-border-primary);
+  background: var(--color-background-primary);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+.mastery-card-item.checked {
+  border-color: var(--color-success-border);
+  background: var(--color-success-bg);
+}
+.mastery-card-item.checked .mastery-text {
+  text-decoration: line-through;
+  color: var(--color-text-tertiary);
+}
+.mastery-badge-tag {
+  font-size: 8.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  display: inline-block;
+  margin-bottom: 4px;
+}
+.mastery-text {
+  font-size: 12.5px;
+  color: var(--color-text-primary);
+  line-height: 1.45;
+}
+
 .intel-toggle { font-size: 11px; background: none; border: none; color: var(--color-primary); cursor: pointer; padding: 0; margin-top: 4px; display: inline-flex; align-items: center; gap: 3px; font-weight: 500; }
 .intel-toggle:hover { text-decoration: underline; }
 .intel-box { background: var(--color-background-secondary); border: 1px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 0.75rem 1rem; margin-top: 6px; font-size: 12px; color: var(--color-text-secondary); display: none; }
@@ -322,66 +391,6 @@ const FAANG_TIERS = [
   }
 ];
 
-/* ═══════════════ PHASES DATA ═══════════════ */
-const PHASES = [
-  {
-    id: 'p1', label: 'Phase 1 — Systems & Networks Foundation', sub: 'weeks 1–10', tc: '#2563eb', bg: '#eff6ff',
-    desc: 'Build the substrate everything else sits on: OS, networking, and algorithms. You are learning three things simultaneously that reinforce each other—networking explains why sockets work, operating systems explain why networking works, and algorithms develop logical problem solving.',
-    weeks: [
-      {w:'1–2',tech:'boot.dev → Learn Linux + Learn Git. Also audit target roadmaps on roadmap.sh.',mit:'MIT 6.006 Lectures 1–6 (arrays, sorting, hashing). Reference Algorithms (Sedgewick & Wayne) for theoretical proofs.',ps:'NeetCode 150: Arrays & Hashing (12 problems). Consult NeetCode YouTube solutions when blocked.',book:'Designing Data-Intensive Applications (DDIA) ch.1 — Reliable, Scalable, Maintainable Apps',proj:'DNS-Engine: Build a CLI DNS resolver using raw UDP sockets in Python. Construct binary payload queries from scratch and parse variable-length DNS responses (A, AAAA records) without standard libraries.'},
-      {w:'3–4',tech:'boot.dev → Learn Python (complete). Read through System Design Primer on essential layout layers.',mit:'MIT 6.006 Lectures 7–12 (trees, BSTs, AVL). Watch CMU 15-213 / CSAPP Course core hardware lectures.',ps:'NeetCode 150: Two Pointers + Sliding Window (15 problems). Consult NeetCode YouTube walkthroughs.',book:'Designing Data-Intensive Applications (DDIA) ch.2 — Data Models & Query Languages',proj:'Port-Sentinel: Construct a concurrent TCP port scanner and high-throughput multi-threaded chunked file transfer server over raw TCP sockets.'},
-      {w:'5–6',tech:'boot.dev → Learn Shells & Terminals + HTTP clients',mit:'MIT 6.006 Lectures 13–18 (graphs, BFS/DFS, Dijkstra). Read CS:APP (Bryant & O\'Hallaron) Chapter 10 (System-level I/O).',ps:'NeetCode 150: Stack + Binary Search (17 problems)',book:'Designing Data-Intensive Applications (DDIA) ch.3 — Storage & Retrieval (B-trees, LSM)',proj:'Event-Parser: Implement a single-threaded HTTP parser using non-blocking operating system events (Python `select` or `selectors` / Unix `poll`) that handles concurrent connections without generating active threads.'},
-      {w:'7–8',tech:'boot.dev → Learn SQL + Learn HTTP servers',mit:'MIT 6.033 Lectures 1–8 (complexity, modularity, OS). Read CS:APP (Bryant & O\'Hallaron) Chapter 11 (Network programming) & Watch CMU 15-213 / CSAPP Course on socket communication.',ps:'NeetCode 150: Linked Lists + Trees (20 problems)',book:'Designing Data-Intensive Applications (DDIA) ch.4 — Encoding & Evolution',proj:'Core-Server: Implement a custom HTTP/1.1 static file server from scratch. Implement content-routing, thread connection pooling, and client-side validation logic (handling ETags/If-None-Match header caching verification).'},
-      {w:'9–10',tech:'boot.dev → Build a Blog Aggregator project. Audit your fundamental networks and OS concepts using Backend Developer Interview Questions.',mit:'MIT 6.033 Lectures 9–14 (networking, naming, CDN). Read CS:APP (Bryant & O\'Hallaron) Chapter 12 (Concurrent programming).',ps:'NeetCode 150: Tries + Heap/Priority Queue (15 problems)',book:'System Design Interview vol.1 (SDv1) ch.1–3 (scale from zero, back-of-envelope, system design interview)',proj:'MILESTONE 1 (Reverse-Flow): Synthesize previous work into a production-ready TCP Reverse Proxy and Load Balancer in Python. Parse incoming requests, route traffic across multiple mock target servers using Round Robin and Least Connections, execute non-blocking upstream health-checks, and handle keep-alive sockets.'},
-    ]
-  },
-  {
-    id:'p2',label:'Phase 2 — Database Internals & Performance Craft',sub:'weeks 11–22',tc:'#059669',bg:'#ecfdf5',
-    desc:'Learn the actual tooling of backend engineering—Go, databases, Docker, and authorization—while studying operating system internals (MIT 6.S081 labs) and database system architecture (CMU 15-445). Everything you build now is backed by a system-level understanding.',
-    weeks:[
-      {w:'11–12',tech:'boot.dev → Learn Go (complete). Audit language and schema maps on roadmap.sh.',mit:'MIT 6.S081 / xv6 Lab 1: util + Lab 2: syscalls. Read The Little Book of Semaphores (Chapters 1–3) on primitives.',ps:'NeetCode 150: Graphs (18 problems)',book:'Designing Data-Intensive Applications (DDIA) ch.5 — Replication',proj:'Page-Manager: In Go, build a binary data page serializer and memory-mapped file allocator. Write structured schemas (headers, record directories) directly to a fixed-size page binary file.'},
-      {w:'13–14',tech:'boot.dev → Learn Algorithms (in Go)',mit:'MIT 6.S081 / xv6 Lab 3: page tables + Lab 4: traps. Read The Little Book of Semaphores (Chapters 4–5) for classic puzzles.',ps:'NeetCode 150: Advanced Graphs (14 problems)',book:'Designing Data-Intensive Applications (DDIA) ch.6 — Partitioning',proj:'B-Index: Build a thread-safe in-memory B+ Tree index in Go. Code insertion, node split/merge algorithms, binary search lookups, and concurrent sequence range scanning.'},
-      {w:'15–16',tech:'boot.dev → Learn Docker. Execute interactive system sandboxes on Killercoda.',mit:'CMU 15-445 — Database Systems Lectures 1–8 (storage, buffer pool, B+ tree)',ps:'NeetCode 150: Intervals + Greedy (18 problems)',book:'Designing Data-Intensive Applications (DDIA) ch.7 — Transactions',proj:'WAL-Recover: Code an append-only Write-Ahead Log (WAL) and recovery engine in Go. Build mechanism to reconstruct the in-memory state of your index via disk log files on unexpected system shutdowns.'},
-      {w:'17–18',tech:'KodeKloud → Docker + Linux fundamentals labs',mit:'CMU 15-445 — Database Systems Project 1 (Buffer Pool Manager in BusTub)',ps:'NeetCode 150: 1D Dynamic Programming (22 problems)',book:'Designing Data-Intensive Applications (DDIA) ch.8 — Trouble with Distributed Systems',proj:'Pool-Cache: Program a thread-safe Buffer Pool Manager to cache disk pages in memory, utilizing an eviction algorithm like LRU-K or Clock-Pro.'},
-      {w:'19–20',tech:'boot.dev → Learn Cryptography + build HTTP server project. Study PostgreSQL Documentation — Internals on WAL structures and MVCC models.',mit:'CMU 15-445 — Database Systems Lectures 9–16 (indexes, query execution, joins)',ps:'NeetCode 150: 2D DP + Backtracking (20 problems)',book:'Designing Data-Intensive Applications (DDIA) ch.9 — Consistency and Consensus',proj:'M-Concurrency: Build a strict Two-Phase Locking (2PL) transaction coordinator or a basic Multi-Version Concurrency Control (MVCC) layout over your memory page layer.'},
-      {w:'21–22',tech:'PortSwigger Web Security Academy → Complete 15 security labs (SQLi, auth, SSRF, XSS). Self-evaluate systems databases using Backend Developer Interview Questions.',mit:'CMU 15-445 — Database Systems Project 2 (B+ Tree index)',ps:'NeetCode 150: Bit Manipulation + Math (12 problems)',book:'System Design Interview vol.1 (SDv1) ch.4–6 (rate limiter, consistent hashing, KV store)',proj:'MILESTONE 2 (LSM-KV): Synthesize into a Log-Structured Merge (LSM) Key-Value Store in Go. Implement a Memtable (Skiplist), disk-based SSTables, a sparse index, Bloom filters for lookups, an active disk-merge Compaction routine, and instrument with Prometheus + Grafana.'},
-    ]
-  },
-  {
-    id:'p3',label:'Phase 3 — Fault-Tolerant Distributed Infrastructures',sub:'weeks 23–34',tc:'#7c3aed',bg:'#f5f3ff',
-    desc:'The core distributed systems phase. You will implement the Raft consensus protocol in Go (MIT 6.5840), study distributed databases concurrency control (CMU 15-445), and learn Kafka + Kubernetes in parallel.',
-    weeks:[
-      {w:'23–24',tech:'KodeKloud → Kubernetes (full path, start). Review cluster maps on roadmap.sh.',mit:'MIT 6.824 — Distributed Systems Lectures 1–4 + Lab 1: MapReduce in Go',ps:'NeetCode 150: Review weak patterns (20 problems)',book:'Designing Data-Intensive Applications (DDIA) ch.10 — Batch Processing (MapReduce)',proj:'Gossip-Sync: Write a dynamic gRPC-based cluster membership manager in Go. Implement UDP gossip heartbeats where servers automatically discover peers and maintain cluster state.'},
-      {w:'25–26',tech:'KodeKloud → Kubernetes labs (pods, services, deployments, ingress)',mit:'MIT 6.824 — Distributed Systems Lectures 5–8 + Lab 2: Raft part A',ps:'NeetCode 150: LeetCode hard x10 (timed)',book:'Designing Data-Intensive Applications (DDIA) ch.11 — Stream Processing (Kafka, Flink)',proj:'Raft-Core: Implement Raft Part A (Leader election mechanics, RPC heartbeat ping patterns, and randomized timeout structures).'},
-      {w:'27–28',tech:'Confluent Developer → Kafka 101 + Kafka for Python. Review case studies on the ByteByteGo Blog (Free Archives) for ID and URL shorteners.',mit:'MIT 6.824 — Distributed Systems Lab 2: Raft part B + C (leader election, log replication)',ps:'NeetCode 150: LeetCode hard x10',book:'System Design Interview vol.1 (SDv1) ch.7–9 (unique ID gen, URL shortener, web crawler)',proj:'Raft-Log: Complete Raft Parts B & C (Dynamic log replication, state persistency writes, consensus safety checkpoints, and disk commit logic).'},
-      {w:'29–30',tech:'KodeKloud → CI/CD with GitHub Actions + ArgoCD labs. Read ByteByteGo Blog (Free Archives) case studies on Notification and Chat layouts.',mit:'MIT 6.824 — Distributed Systems Lab 3: KV store on Raft + Lectures 9–14',ps:'NeetCode 150: Weekly contest practice',book:'System Design Interview vol.1 (SDv1) ch.10–12 (notification, news feed, chat system)',proj:'Raft-DB: Wrap your Raft consensus cluster with an external API. Follower nodes must correctly proxy write mutations to the current Raft cluster leader.'},
-      {w:'31–32',tech:'boot.dev → Learn Kubernetes (complete path). Read ByteByteGo Blog (Free Archives) regarding messaging queues and Maps architecture.',mit:'CMU 15-445 — Database Systems Project 3 (Query Execution) + Lectures 17–22',ps:'NeetCode 150: Weekly contest practice',book:'System Design Interview vol.2 (SDv2) ch.1–4 (proximity service, nearby friends, Google Maps, distributed message queue)',proj:'Partition-Chaos: Write an assertion tool to run local network split-brain simulations using Docker and `iptables`. Verify data divergence prevention and post-split recovery.'},
-      {w:'33–34',tech:'iximiuz Labs → Container internals + Linux networking labs. Cross-reference subsystems via Linux Source (Bootlin Elixir). Complete dynamic self-audit checklist with Backend Developer Interview Questions.',mit:'CMU 15-445 — Database Systems Project 4 (Concurrency Control / MVCC)',ps:'NeetCode 150: Weekly contest practice',book:'System Design Interview vol.2 (SDv2) ch.5–8 (metrics monitoring, ad click, hotel reservation, distributed email)',proj:'MILESTONE 3 (DistriLock): Synthesize into a Distributed Coordination & Lease Service (Consul/ZooKeeper clone). Implement dynamic distributed mutex locking with lease TTLs, cluster configuration watch triggers, deploy on local k3s (Kubernetes), and configure automated GitOps via ArgoCD.'},
-    ]
-  },
-  {
-    id:'p4',label:'Phase 4 — High-Throughput Processing & Cloud Scale',sub:'weeks 35–44',tc:'#d97706',bg:'#fffbeb',
-    desc:'You now have the academic theory. This phase is about production-grade scale: systems performance engineering, cloud infrastructure provisioning, service observation, and security depths.',
-    weeks:[
-      {w:'35–36',tech:'KodeKloud → Terraform + AWS core labs. Map complex cloud topologies with roadmap.sh AWS and Terraform visual routes.',mit:'MIT 6.172 Lectures 1–6 (performance analysis, caches, SIMD)',ps:'NeetCode 150: Contest + targeted hard problems',book:'System Design Interview vol.2 (SDv2) ch.9–12 (S3, real-time gaming, live comments, payment system)',proj:'VPC-Core: Use Terraform to construct a multi-AZ VPC environment on AWS. Implement isolated subnets, network gateways, secure security groups, and an RDS PostgreSQL instance.'},
-      {w:'37–38',tech:'KodeKloud → Prometheus + Grafana + OpenTelemetry labs',mit:'MIT 6.172 Lectures 7–14 (parallel programming, work-stealing)',ps:'NeetCode 150: Contest + targeted hard problems',book:'System Design Interview vol.2 (SDv2) ch.13–16 (stock exchange, distributed job scheduler, code deployer, LSM tree)',proj:'Proto-Ingest: Construct a fast network deserializer using Google Protocol Buffers (Protobuf). Build a Go handler that ingests metrics streams, optimized via database connection pooling and bulk bulk-insert routines.'},
-      {w:'39–40',tech:'PortSwigger Web Security Academy → 15 additional security labs (IDOR, race conditions, XXE, cache poisoning)',mit:'MIT 6.858 Lectures 1–8 (OS security, capabilities, sandboxing)',ps:'NeetCode 150: Mock interview mode (45 min timed)',book:'System Design Interview vol.1 (SDv1) review: re-read your 3 weakest chapters',proj:'Log-Pipeline: Set up Kafka and write a consumer worker group in Go that processes raw device events, manages in-memory window aggregates, and writes structured outputs to PostgreSQL.'},
-      {w:'41–42',tech:'Use the Index, Luke → Read all chapters & apply to your PG system. Read Redis Documentation — Internals regarding persistence and clustering specifications.',mit:'CMU 15-721 Lectures 1–8 (OLAP, columnar database internals, vectorized execution)',ps:'NeetCode 150: Mock interview mode',book:'System Design Interview vol.2 (SDv2): re-read your 3 weakest chapters',proj:'Gate-Limiter: Build an inline API Gateway Rate Limiter using Redis Cluster and optimized Lua script evaluations to prevent downstream partition spikes.'},
-      {w:'43–44',tech:'Killercoda → Service mesh (Istio) + eBPF exploration labs. Audit scaling capabilities using Backend Developer Interview Questions.',mit:'CMU 15-721 Lectures 9–16 + Paper review week',ps:'NeetCode 150: Mock interview mode',book:'Designing Data-Intensive Applications (DDIA) ch.12 — Future of Data Systems (final synthesis)',proj:'MILESTONE 4 (StreamScope): Synthesize into a metrics pipeline. Ingest 10k telemetry packets/sec via ECS Go microservices, process the stream through Kafka, persist to partition-grouped PostgreSQL, and track end-to-end trace propagation with Prometheus, Grafana, OpenTelemetry, and Jaeger.'},
-    ]
-  },
-  {
-    id:'p5',label:'Phase 5 — Advanced Architectural Synthesis',sub:'weeks 45–52',tc:'#db2777',bg:'#fdf2f8',
-    desc:'Consolidate your systems execution knowledge, establish research-paper reading habits, and target advanced edge-cases with MIT 6.858 security architectures and CMU 15-721 database engines.',
-    weeks:[
-      {w:'45–46',tech:'boot.dev → Complete remaining paths. Learn mock patterns and communication using Tech Interview Handbook — Coding guides.',mit:'MIT 6.858 Lectures 9–16 (web security, hardware security, formal methods)',ps:'NeetCode 150: Mock interviews x2/week (90 min sessions, coding + system design)',book:'Read Dynamo paper + Spanner paper (from Papers We Love)',proj:'Sync-Engine: Code a multi-region data replication synchronization utility. Resolve concurrent records conflict using conflict-free replicated data types (CRDTs) or the Transactional Outbox pattern.'},
-      {w:'47–48',tech:'Confluent Developer → Kafka Streams + Schema Registry advanced courses. Read Tech Interview Handbook — Behavioral to format STAR responses. Audit execution loops inside CPython Source (GitHub).',mit:'CMU 15-721 Lectures 17–22 (HTAP, self-driving DBs, non-volatile hardware)',ps:'NeetCode 150: Mock interviews x2/week',book:'Read Raft paper + Kafka paper + Bigtable paper',proj:'Embedding-CDC: Implement a CDC (Change Data Capture) database sync pipeline. Watch PostgreSQL updates and push vector updates to a pgvector vector-search partition store.'},
-      {w:'49–50',tech:'roadmap.sh audit: check every backend + DevOps topic. Fill identified gaps. Run a final comprehensive check with Backend Developer Interview Questions.',mit:'Read MIT 6.824 — Distributed Systems labs: re-read your Raft implementation & extend it',ps:'NeetCode 150: Mock interviews x2/week',book:'Read Memcached at Facebook + ZooKeeper papers',proj:'Chaos-Orchestrator: Set up Chaos Mesh on your local cluster and run stress tests. Intentionally inject socket delays, process exits, and database network splits to test failover.'},
-      {w:'51–52',tech:'Build your capstone project',mit:'Revisit MIT 6.172 performance labs if not completed',ps:'NeetCode 150: Mock interviews x2/week',book:'Final review: re-read your 5 most dog-eared sections across all 3 books',proj:'MILESTONE 5 (NexusDispatch Capstone): Build a real-time distributed geographic ride-dispatch engine. Simulates 10k vehicles streaming spatial updates via WebSockets/gRPC. Employs Redis Geospatial + Uber H3 indexing, partitions drivers via geo-clusters, matches passengers via a Go allocation service, manages distributed state using the Saga pattern across databases, and utilizes pgvector search. Deployed on AWS via Kubernetes, Terraform, and a complete CI/CD GitOps workflow.'},
-    ]
-  }
-];
-
 const BOOKS = [
   { title:'Designing Data-Intensive Applications', author:'Martin Kleppmann', badge:'DDIA', bc:'#2563eb', bb:'#eff6ff', desc:'Commonly considered an essential backend text. Covers distributed systems concepts through the lens of real-world storage engines. Dense but critical for database internals.', phases:[{phase:'Phase 1 (wk 1–10)',chapters:'Ch.1–4: reliability, scale, maintenance; data models; storage engines (B-trees, LSM); encoding'},{phase:'Phase 2 (wk 11–22)',chapters:'Ch.5–9: replication, partitioning, transactions, distributed consensus architectures'},{phase:'Phase 3 (wk 23–34)',chapters:'Ch.10–11: batch processing (MapReduce), stream processing (Kafka, Flink)'},{phase:'Phase 4–5 (wk 35–52)',chapters:'Ch.12: future of data systems (recommended as final reading)'}] },
   { title:'System Design Interview vol.1', author:'Alex Xu', badge:'SDv1', bc:'#059669', bb:'#ecfdf5', desc:'The practical standard for system design interview strategy. Excellent for design blueprints and high-level structural patterns.', phases:[{phase:'Phase 1 (wk 9–10)',chapters:'Ch.1–3: scale from zero, back-of-the-envelope calculations, system design interview structure'},{phase:'Phase 2 (wk 21–22)',chapters:'Ch.4–6: rate limiters, consistent hashing algorithms, key-value stores'},{phase:'Phase 3 (wk 27–30)',chapters:'Ch.7–12: unique ID generation, URL shorteners, web crawlers, chat systems'},{phase:'Phase 4–5 (wk 35+)',chapters:'Ch.13–16: search autocompletion, YouTube processing engines, Google Drive APIs'}] },
@@ -413,9 +422,358 @@ const PROJECT_BLUEPRINTS = {
   'task-p4-4-proj':{title:'Milestone 4: StreamScope Ingestion Pipeline',architecture:'A high-throughput telemetry ingestion pipeline. Deploys Go microservices on AWS ECS, consuming from Kafka, batching to PostgreSQL, and monitoring performance.',challenges:'Instrumenting trace propagation across asynchronous boundaries, and fine-tuning Go GC thresholds to support high-throughput packet processing.',criteria:'Ingests 10,000 packets/sec with zero packet loss. Exposes system health via Prometheus dashboards and Jaeger distributed tracing.'},
   'task-p5-0-proj':{title:'Sync-Engine Replication Sync',architecture:'An outbox replication manager in Go. Captures state adjustments in local outbox tables, broadcasting updates across active regional endpoints.',challenges:'Resolving concurrent conflict writes across multiple instances, and ensuring exactly-once processing of transaction log records.',criteria:'Multi-region writes converge to the same consistent state, database records are preserved, and replication sync lag stays under 2 seconds.'},
   'task-p5-1-proj':{title:'Embedding-CDC Search Processor',architecture:'A Change Data Capture database pipeline. Watches PostgreSQL write logs using logical replication slots, sending updates to a pgvector partition store.',challenges:'Handling fast database write volumes without dropping logical log updates, and generating vector embeddings concurrently without blocking.',criteria:'Updates to target data are reflected in vector index lookups within 1.5 seconds under active transaction loads.'},
-  'task-p5-2-proj':{title:'Chaos-Orchestrator Resiliency Harness',architecture:'An automated testing harness using Chaos Mesh. Injects dynamic system challenges, including target packet losses, pod restarts, and database split-brains.',challenges:'Safely isolating chaos injection vectors to target development environments, and configuring reliable, automated recovery scripts.',criteria:'Ensures zero database records are lost or corrupted during active chaos testing, and active cluster failover takes place in under 5 seconds.'},
+  'task-p5-2-proj':{title:'Chaos-Orchestrator Resiliency Harness',architecture:'An automated testing harness using Chaos Mesh. Injects dynamic system challenges, including target packet losses, pod restarts, and database split-brains.',challenges:'Safely isolating chaos injection vectors to development environments, and configuring reliable, automated recovery scripts.',criteria:'Ensures zero database records are lost or corrupted during active chaos testing, and active cluster failover takes place in under 5 seconds.'},
   'task-p5-3-proj':{title:'Milestone 5 (Capstone): NexusDispatch Engine',architecture:'A real-time distributed ride-matching engine. Simulates 10,000 active vehicles streaming GPS updates via WebSockets, processing records using Uber H3 spatial indexing.',challenges:'Preventing double-booking of drivers under heavy concurrent matching, and managing cross-region transaction states via the Saga pattern.',criteria:'Simulates 10k concurrent vehicles with sub-second matching latency, and successfully recovers state during active cluster failover scenarios.'},
 };
+
+/* ═══════════════ NEW CHRONOLOGICAL MASTER INTEGRATED ROADMAP ═══════════════ */
+const PHASES = [
+  {
+    id: 'p1', label: 'Phase 1 — Systems & Networks Foundation', sub: 'weeks 1–10', tc: '#2563eb', bg: '#eff6ff',
+    desc: 'Build the substrate everything else sits on: OS, networking, and algorithms. You are learning three things simultaneously that reinforce each other—networking explains why sockets work, operating systems explain why networking works, and algorithms develop logical problem solving.',
+    weeks: [
+      {
+        w:'1–2',
+        tech:'boot.dev → Learn Linux + Learn Git',
+        mit:'MIT 6.006 Lectures 1–6 (arrays, sorting, hashing)',
+        ps:'NeetCode 150: Arrays & Hashing',
+        book:'Designing Data-Intensive Applications (DDIA) ch.1 — Reliable, Scalable, Maintainable Apps',
+        proj:'DNS-Engine: Build a CLI DNS resolver using raw UDP sockets in Python. Construct binary payload queries from scratch and parse variable-length DNS responses (A, AAAA records) without standard libraries.',
+        mastery: [
+          { tag: 'FAANG DSA', text: 'NeetCode 150 — Solved 12 Arrays & Hashing problems. Walk through solutions using NeetCode YouTube explanations.' },
+          { tag: 'Audit Gap', text: 'roadmap.sh — Audit the Backend roadmap to baseline your current systems knowledge gaps.' },
+          { tag: 'Theory Proof', text: 'Algorithms (Sedgewick & Wayne) — Read chapters 1 & 2 on dynamic connectivity (Union-Find) and basic sorting.' }
+        ]
+      },
+      {
+        w:'3–4',
+        tech:'boot.dev → Learn Python (complete)',
+        mit:'MIT 6.006 Lectures 7–12 (trees, BSTs, AVL)',
+        ps:'NeetCode 150: Two Pointers + Sliding Window',
+        book:'Designing Data-Intensive Applications (DDIA) ch.2 — Data Models & Query Languages',
+        proj:'Port-Sentinel: Construct a concurrent TCP port scanner and high-throughput multi-threaded chunked file transfer server over raw TCP sockets.',
+        mastery: [
+          { tag: 'SysDesign', text: 'System Design Primer — Read through load balancing, caching layers, and database partitioning chapters.' },
+          { tag: 'SysArchitecture', text: 'CMU 15-213 / CSAPP Course — Watch lectures 1 to 4 covering bits, bytes, assembly level representation, and memory hierarchy.' },
+          { tag: 'FAANG DSA', text: 'NeetCode 150 — Solve 15 Two Pointers & Sliding Window problems.' }
+        ]
+      },
+      {
+        w:'5–6',
+        tech:'boot.dev → Learn Shells & Terminals + HTTP clients',
+        mit:'MIT 6.006 Lectures 13–18 (graphs, BFS/DFS, Dijkstra)',
+        ps:'NeetCode 150: Stack + Binary Search',
+        book:'Designing Data-Intensive Applications (DDIA) ch.3 — Storage & Retrieval (B-trees, LSM)',
+        proj:'Event-Parser: Implement a single-threaded HTTP parser using non-blocking operating system events (Python `select` or `selectors` / Unix `poll`) that handles concurrent connections without generating active threads.',
+        mastery: [
+          { tag: 'Systems OS', text: 'CS:APP (Bryant & O\'Hallaron) — Read Chapter 10 covering Unix system-level I/O architectures.' },
+          { tag: 'Terminal Lab', text: 'Killercoda — Complete the intermediate bash scripting and Linux file systems scenarios.' },
+          { tag: 'FAANG DSA', text: 'NeetCode 150 — Solve 17 Stack & Binary Search problems.' }
+        ]
+      },
+      {
+        w:'7–8',
+        tech:'boot.dev → Learn SQL + Learn HTTP servers',
+        mit:'MIT 6.033 Lectures 1–8 (complexity, modularity, OS)',
+        ps:'NeetCode 150: Linked Lists + Trees',
+        book:'Designing Data-Intensive Applications (DDIA) ch.4 — Encoding & Evolution',
+        proj:'Core-Server: Implement a custom HTTP/1.1 static file server from scratch. Implement content-routing, thread connection pooling, and client-side validation logic (handling ETags/If-None-Match header caching verification).',
+        mastery: [
+          { tag: 'SysNetwork', text: 'CS:APP (Bryant & O\'Hallaron) — Read Chapter 11 on the network programming socket model.' },
+          { tag: 'SysArchitecture', text: 'CMU 15-213 / CSAPP Course — Watch concurrent programming and socket interface lectures.' },
+          { tag: 'FAANG DSA', text: 'NeetCode 150 — Solve 20 Linked Lists & Trees problems.' }
+        ]
+      },
+      {
+        w:'9–10',
+        tech:'boot.dev → Build a Blog Aggregator project',
+        mit:'MIT 6.033 Lectures 9–14 (networking, naming, CDN)',
+        ps:'NeetCode 150: Tries + Heap/Priority Queue',
+        book:'System Design Interview vol.1 (SDv1) ch.1–3 (scale from zero, back-of-envelope, system design interview)',
+        proj:'MILESTONE 1 (Reverse-Flow): Synthesize previous work into a production-ready TCP Reverse Proxy and Load Balancer in Python. Parse incoming requests, route traffic across multiple mock target servers using Round Robin and Least Connections, execute non-blocking upstream health-checks, and handle keep-alive sockets.',
+        mastery: [
+          { tag: 'Systems OS', text: 'CS:APP (Bryant & O\'Hallaron) — Read Chapter 12 exploring concurrent programming threads, synchronization primitives, and data sharing race conditions.' },
+          { tag: 'Self-Audit', text: 'Backend Developer Interview Questions — Self-audit network stack execution details, DNS lookups, TCP handshakes, and concurrency models.' },
+          { tag: 'FAANG DSA', text: 'NeetCode 150 — Solve 15 Tries & Heaps problems.' }
+        ]
+      },
+    ]
+  },
+  {
+    id:'p2',label:'Phase 2 — Database Internals & Performance Craft',sub:'weeks 11–22',tc:'#059669',bg:'#ecfdf5',
+    desc:'Learn the actual tooling of backend engineering—Go, databases, Docker, and authorization—while studying operating system internals (MIT 6.S081 labs) and database system architecture (CMU 15-445). Everything you build now is backed by a system-level understanding.',
+    weeks:[
+      {
+        w:'11–12',
+        tech:'boot.dev → Learn Go (complete)',
+        mit:'MIT 6.S081 / xv6 Lab 1: util + Lab 2: syscalls',
+        ps:'NeetCode 150: Graphs',
+        book:'Designing Data-Intensive Applications (DDIA) ch.5 — Replication',
+        proj:'Page-Manager: In Go, build a binary data page serializer and memory-mapped file allocator. Write structured schemas (headers, record directories) directly to a fixed-size page binary file.',
+        mastery: [
+          { tag: 'Audit Gap', text: 'roadmap.sh — Audit visual roadmaps for Go and Database systems.' },
+          { tag: 'Concurrency', text: 'The Little Book of Semaphores — Read and solve Chapters 1 to 3 synchronization puzzles.' },
+          { tag: 'FAANG DSA', text: 'NeetCode 150 — Solve 18 Graph problems.' }
+        ]
+      },
+      {
+        w:'13–14',
+        tech:'boot.dev → Learn Algorithms (in Go)',
+        mit:'MIT 6.S081 / xv6 Lab 3: page tables + Lab 4: traps',
+        ps:'NeetCode 150: Advanced Graphs',
+        book:'Designing Data-Intensive Applications (DDIA) ch.6 — Partitioning',
+        proj:'B-Index: Build a thread-safe in-memory B+ Tree index in Go. Code insertion, node split/merge algorithms, binary search lookups, and concurrent sequence range scanning.',
+        mastery: [
+          { tag: 'Concurrency', text: 'The Little Book of Semaphores — Work through classical synchronization algorithms (Producer-Consumer, Readers-Writers, Dining Philosophers).' },
+          { tag: 'FAANG DSA', text: 'NeetCode 150 — Solve 14 Advanced Graph problems.' }
+        ]
+      },
+      {
+        w:'15–16',
+        tech:'boot.dev → Learn Docker',
+        mit:'CMU 15-445 — Database Systems Lectures 1–8 (storage, buffer pool, B+ tree)',
+        ps:'NeetCode 150: Intervals + Greedy',
+        book:'Designing Data-Intensive Applications (DDIA) ch.7 — Transactions',
+        proj:'WAL-Recover: Code an append-only Write-Ahead Log (WAL) and recovery engine in Go. Build mechanism to reconstruct the in-memory state of your index via disk log files on unexpected system shutdowns.',
+        mastery: [
+          { tag: 'Docker Lab', text: 'Killercoda — Practice isolated docker networks, volumes, namespaces, and PostgreSQL replication configurations.' },
+          { tag: 'FAANG DSA', text: 'NeetCode 150 — Solve 18 Intervals & Greedy problems.' }
+        ]
+      },
+      {
+        w:'17–18',
+        tech:'KodeKloud → Docker + Linux fundamentals labs',
+        mit:'CMU 15-445 — Database Systems Project 1 (Buffer Pool Manager in BusTub)',
+        ps:'NeetCode 150: 1D Dynamic Programming',
+        book:'Designing Data-Intensive Applications (DDIA) ch.8 — Trouble with Distributed Systems',
+        proj:'Pool-Cache: Program a thread-safe Buffer Pool Manager to cache disk pages in memory, utilizing an eviction algorithm like LRU-K or Clock-Pro.',
+        mastery: [
+          { tag: 'DevOps Lab', text: 'KodeKloud — Complete intermediate hands-on Linux system administration tasks.' },
+          { tag: 'FAANG DSA', text: 'NeetCode 150 — Solve 22 1D Dynamic Programming problems.' }
+        ]
+      },
+      {
+        w:'19–20',
+        tech:'boot.dev → Learn Cryptography + build HTTP server project',
+        mit:'CMU 15-445 — Database Systems Lectures 9–16 (indexes, query execution, joins)',
+        ps:'NeetCode 150: 2D DP + Backtracking',
+        book:'Designing Data-Intensive Applications (DDIA) ch.9 — Consistency and Consensus',
+        proj:'M-Concurrency: Build a strict Two-Phase Locking (2PL) transaction coordinator or a basic Multi-Version Concurrency Control (MVCC) layout over your memory page layer.',
+        mastery: [
+          { tag: 'DB Internals', text: 'PostgreSQL Documentation — Internals — Study Chapter chapters on write-ahead logging (WAL), multi-version concurrency control (MVCC) structures, and isolation level serialization anomalies.' },
+          { tag: 'FAANG DSA', text: 'NeetCode 150 — Solve 20 2D DP and Backtracking problems.' }
+        ]
+      },
+      {
+        w:'21–22',
+        tech:'PortSwigger Web Security Academy → Complete 15 security labs (SQLi, auth, SSRF, XSS)',
+        mit:'CMU 15-445 — Database Systems Project 2 (B+ Tree index)',
+        ps:'NeetCode 150: Bit Manipulation + Math',
+        book:'System Design Interview vol.1 (SDv1) ch.4–6 (rate limiter, consistent hashing, KV store)',
+        proj:'MILESTONE 2 (LSM-KV): Synthesize into a Log-Structured Merge (LSM) Key-Value Store in Go. Implement a Memtable (Skiplist), disk-based SSTables, a sparse index, Bloom filters for lookups, an active disk-merge Compaction routine, and instrument with Prometheus + Grafana.',
+        mastery: [
+          { tag: 'Security Lab', text: 'PortSwigger Web Security Academy — Tackle vulnerabilities hands-on: execute SQL injections, exploit session authentication flaws, and perform SSRF.' },
+          { tag: 'Self-Audit', text: 'Backend Developer Interview Questions — Self-audit indexing structures, transaction isolation boundaries, EXPLAIN plans, and index page layouts.' },
+          { tag: 'FAANG DSA', text: 'NeetCode 150 — Solve 12 Bit Manipulation & Math problems.' }
+        ]
+      },
+    ]
+  },
+  {
+    id:'p3',label:'Phase 3 — Fault-Tolerant Distributed Infrastructures',sub:'weeks 23–34',tc:'#7c3aed',bg:'#f5f3ff',
+    desc:'The core distributed systems phase. You will implement the Raft consensus protocol in Go (MIT 6.5840), study distributed databases concurrency control (CMU 15-445), and learn Kafka + Kubernetes in parallel.',
+    weeks:[
+      {
+        w:'23–24',
+        tech:'KodeKloud → Kubernetes (full path, start)',
+        mit:'MIT 6.824 — Distributed Systems Lectures 1–4 + Lab 1: MapReduce in Go',
+        ps:'NeetCode 150: Review weak patterns (20 problems)',
+        book:'Designing Data-Intensive Applications (DDIA) ch.10 — Batch Processing (MapReduce)',
+        proj:'Gossip-Sync: Write a dynamic gRPC-based cluster membership manager in Go. Implement UDP gossip heartbeats where servers automatically discover peers and maintain cluster state.',
+        mastery: [
+          { tag: 'Audit Gap', text: 'roadmap.sh — Audit visual roadmaps for Kubernetes and Infrastructure metrics.' },
+          { tag: 'FAANG DSA', text: 'NeetCode 150 — Run targeted review iterations over your 20 weakest historical patterns.' }
+        ]
+      },
+      {
+        w:'25–26',
+        tech:'KodeKloud → Kubernetes labs (pods, services, deployments, ingress)',
+        mit:'MIT 6.824 — Distributed Systems Lectures 5–8 + Lab 2: Raft part A',
+        ps:'NeetCode 150: LeetCode hard x10 (timed)',
+        book:'Designing Data-Intensive Applications (DDIA) ch.11 — Stream Processing (Kafka, Flink)',
+        proj:'Raft-Core: Implement Raft Part A (Leader election mechanics, RPC heartbeat ping patterns, and randomized timeout structures).',
+        mastery: [
+          { tag: 'DevOps Lab', text: 'KodeKloud — Complete hands-on lab configurations for pods, deployments, services, namespaces, and Ingress routing rules.' },
+          { tag: 'FAANG DSA', text: 'NeetCode 150 — Solve 10 randomized timed Hard-tier problems.' }
+        ]
+      },
+      {
+        w:'27–28',
+        tech:'Confluent Developer → Kafka 101 + Kafka for Python',
+        mit:'MIT 6.824 — Distributed Systems Lab 2: Raft part B + C (leader election, log replication)',
+        ps:'NeetCode 150: LeetCode hard x10',
+        book:'System Design Interview vol.1 (SDv1) ch.7–9 (unique ID gen, URL shortener, web crawler)',
+        proj:'Raft-Log: Complete Raft Parts B & C (Dynamic log replication, state persistency writes, consensus safety checkpoints, and disk commit logic).',
+        mastery: [
+          { tag: 'EventStream', text: 'Confluent Developer — Complete the introductory event streaming pathways: Kafka 101, Kafka for Python developers, and the Schema Registry course.' },
+          { tag: 'SysDesign', text: 'ByteByteGo Blog (Free Archives) — Deconstruct real-world designs for Unique ID generators, short URLs, and scale web crawlers.' }
+        ]
+      },
+      {
+        w:'29–30',
+        tech:'KodeKloud → CI/CD with GitHub Actions + ArgoCD labs',
+        mit:'MIT 6.824 — Distributed Systems Lab 3: KV store on Raft + Lectures 9–14',
+        ps:'NeetCode 150: Weekly contest practice',
+        book:'System Design Interview vol.1 (SDv1) ch.10–12 (notification, news feed, chat system)',
+        proj:'Raft-DB: Wrap your Raft consensus cluster with an external API. Follower nodes must correctly proxy write mutations to the current Raft cluster leader.',
+        mastery: [
+          { tag: 'DevOps Lab', text: 'KodeKloud — Deploy automated continuous integration/continuous delivery actions using Git pipelines.' },
+          { tag: 'SysDesign', text: 'ByteByteGo Blog (Free Archives) — Deconstruct case architectures for multi-device notification pipelines and real-time chat app sockets.' }
+        ]
+      },
+      {
+        w:'31–32',
+        tech:'boot.dev → Learn Kubernetes (complete path)',
+        mit:'CMU 15-445 — Database Systems Project 3 (Query Execution) + Lectures 17–22',
+        ps:'NeetCode 150: Weekly contest practice',
+        book:'System Design Interview vol.2 (SDv2) ch.1–4 (proximity service, nearby friends, Google Maps, distributed message queue)',
+        proj:'Partition-Chaos: Write an assertion tool to run local network split-brain simulations using Docker and `iptables`. Verify data divergence prevention and post-split recovery.',
+        mastery: [
+          { tag: 'SysDesign', text: 'ByteByteGo Blog (Free Archives) — Deconstruct distributed queuing models (Kafka style) and proximity indexing frameworks (such as Geospatial Quadtrees).' }
+        ]
+      },
+      {
+        w:'33–34',
+        tech:'iximiuz Labs → Container internals + Linux networking labs',
+        mit:'CMU 15-445 — Database Systems Project 4 (Concurrency Control / MVCC)',
+        ps:'NeetCode 150: Weekly contest practice',
+        book:'System Design Interview vol.2 (SDv2) ch.5–8 (metrics monitoring, ad click, hotel reservation, distributed email)',
+        proj:'MILESTONE 3 (DistriLock): Synthesize into a Distributed Coordination & Lease Service (Consul/ZooKeeper clone). Implement dynamic distributed mutex locking with lease TTLs, cluster configuration watch triggers, deploy on local k3s (Kubernetes), and configure automated GitOps via ArgoCD.',
+        mastery: [
+          { tag: 'Container Lab', text: 'iximiuz Labs — Run container isolation labs: implement namespaces, adjust control cgroups, build bridges, and investigate raw kernel boundaries.' },
+          { tag: 'Source Audit', text: 'Linux Source (Bootlin Elixir) — Read targeted files on task schedulers (`kernel/sched/`) and virtual memory segments (`mm/`).' },
+          { tag: 'Self-Audit', text: 'Backend Developer Interview Questions — Run a dynamic check on distributed consensus, Raft metrics, split-brain logic, and container boundary engines.' }
+        ]
+      },
+    ]
+  },
+  {
+    id:'p4',label:'Phase 4 — High-Throughput Processing & Cloud Scale',sub:'weeks 35–44',tc:'#d97706',bg:'#fffbeb',
+    desc:'You now have the academic theory. This phase is about production-grade scale: systems performance engineering, cloud infrastructure provisioning, service observation, and security depths.',
+    weeks:[
+      {
+        w:'35–36',
+        tech:'KodeKloud → Terraform + AWS core labs',
+        mit:'MIT 6.172 Lectures 1–6 (performance analysis, caches, SIMD)',
+        ps:'NeetCode 150: Contest + targeted hard problems',
+        book:'System Design Interview vol.2 (SDv2) ch.9–12 (S3, real-time gaming, live comments, payment system)',
+        proj:'VPC-Core: Use Terraform to construct a multi-AZ VPC environment on AWS. Implement isolated subnets, network gateways, secure security groups, and an RDS PostgreSQL instance.',
+        mastery: [
+          { tag: 'Audit Gap', text: 'roadmap.sh — Audit visually mapped systems structures for Cloud AWS, Terraform structures, and general scale paradigms.' },
+          { tag: 'Cloud IaC Lab', text: 'KodeKloud — Deploy live AWS architecture components (security gateways, VPC routers, and RDS backends) via Terraform configs.' }
+        ]
+      },
+      {
+        w:'37–38',
+        tech:'KodeKloud → Prometheus + Grafana + OpenTelemetry labs',
+        mit:'MIT 6.172 Lectures 7–14 (parallel programming, work-stealing)',
+        ps:'NeetCode 150: Contest + targeted hard problems',
+        book:'System Design Interview vol.2 (SDv2) ch.13–16 (stock exchange, distributed job scheduler, code deployer, LSM tree)',
+        proj:'Proto-Ingest: Construct a fast network deserializer using Google Protocol Buffers (Protobuf). Build a Go handler that ingests metrics streams, optimized via database connection pooling and bulk bulk-insert routines.',
+        mastery: [
+          { tag: 'DevOps Lab', text: 'KodeKloud — Construct live exporters to monitor connection pooling benchmarks, system latency parameters, and CPU metrics on Grafana.' }
+        ]
+      },
+      {
+        w:'39–40',
+        tech:'PortSwigger Web Security Academy → 15 additional security labs (IDOR, race conditions, XXE, cache poisoning)',
+        mit:'MIT 6.858 Lectures 1–8 (OS security, capabilities, sandboxing)',
+        ps:'NeetCode 150: Mock interview mode (45 min timed)',
+        book:'System Design Interview vol.1 (SDv1) review: re-read your 3 weakest chapters',
+        proj:'Log-Pipeline: Set up Kafka and write a consumer worker group in Go that processes raw device events, manages in-memory window aggregates, and writes structured outputs to PostgreSQL.',
+        mastery: [
+          { tag: 'Security Lab', text: 'PortSwigger Web Security Academy — Complete 15 advanced security challenges: mitigate authorization issues, patch race conditions, and prevent XML vulnerabilities.' }
+        ]
+      },
+      {
+        w:'41–42',
+        tech:'Use the Index, Luke → Read all chapters & apply to your PG system',
+        mit:'CMU 15-721 Lectures 1–8 (OLAP, columnar database internals, vectorized execution)',
+        ps:'NeetCode 150: Mock interview mode',
+        book:'System Design Interview vol.2 (SDv2): re-read your 3 weakest chapters',
+        proj:'Gate-Limiter: Build an inline API Gateway Rate Limiter using Redis Cluster and optimized Lua script evaluations to prevent downstream partition spikes.',
+        mastery: [
+          { tag: 'DB Indexing', text: 'Use the Index, Luke — Study key database optimization schemas: B-Tree internal layouts, scan behaviors, and physical plans.' },
+          { tag: 'DB In-Memory', text: 'Redis Documentation — Internals — Explore engine properties: persistence choices (AOF vs RDB), pub/sub loops, clustering boundaries, and page eviction rules.' }
+        ]
+      },
+      {
+        w:'43–44',
+        tech:'Killercoda → Service mesh (Istio) + eBPF exploration labs',
+        mit:'CMU 15-721 Lectures 9–16 + Paper review week',
+        ps:'NeetCode 150: Mock interview mode',
+        book:'Designing Data-Intensive Applications (DDIA) ch.12 — Future of Data Systems (final synthesis)',
+        proj:'MILESTONE 4 (StreamScope): Synthesize into a metrics pipeline. Ingest 10k telemetry packets/sec via ECS Go microservices, process the stream through Kafka, persist to partition-grouped PostgreSQL, and track end-to-end trace propagation with Prometheus, Grafana, OpenTelemetry, and Jaeger.',
+        mastery: [
+          { tag: 'Mesh Lab', text: 'Killercoda — Deploy real service mesh controllers using automated, live Istio scenario playgrounds.' },
+          { tag: 'Self-Audit', text: 'Backend Developer Interview Questions — Execute comprehensive systems checks targeting metrics engines, trace propagation setups, and logging setups.' }
+        ]
+      },
+    ]
+  },
+  {
+    id:'p5',label:'Phase 5 — Advanced Architectural Synthesis',sub:'weeks 45–52',tc:'#db2777',bg:'#fdf2f8',
+    desc:'Consolidate your systems execution knowledge, establish research-paper reading habits, and target advanced edge-cases with MIT 6.858 security architectures and CMU 15-721 database engines.',
+    weeks:[
+      {
+        w:'45–46',
+        tech:'boot.dev → Complete remaining paths (cryptography advanced, networking project)',
+        mit:'MIT 6.858 Lectures 9–16 (web security, hardware security, formal methods)',
+        ps:'NeetCode 150: Mock interviews x2/week (90 min sessions, coding + system design)',
+        book:'Read Dynamo paper + Spanner paper (from Papers We Love)',
+        proj:'Sync-Engine: Code a multi-region data replication synchronization utility. Resolve concurrent records conflict using conflict-free replicated data types (CRDTs) or the Transactional Outbox pattern.',
+        mastery: [
+          { tag: 'Interview Prep', text: 'Tech Interview Handbook — Coding — Master tactical frameworks: verbalizing algorithms under constraints, handling dynamic hints, and timing structure rules.' }
+        ]
+      },
+      {
+        w:'47–48',
+        tech:'Confluent Developer → Kafka Streams + Schema Registry advanced courses',
+        mit:'CMU 15-721 Lectures 17–22 (HTAP, self-driving DBs, non-volatile hardware)',
+        ps:'NeetCode 150: Mock interviews x2/week',
+        book:'Read Raft paper + Kafka paper + Bigtable paper',
+        proj:'Embedding-CDC: Implement a CDC (Change Data Capture) database sync pipeline. Watch PostgreSQL updates and push vector updates to a pgvector vector-search partition store.',
+        mastery: [
+          { tag: 'Interview Prep', text: 'Tech Interview Handbook — Behavioral — Format your behavioral examples: structure STAR framework details mapping your past microservices, bulk migration, and dynamic queueing tasks.' },
+          { tag: 'Source Audit', text: 'CPython Source (GitHub) — Walk through the core bytecode evaluation loop inside `Python/ceval.c`.' }
+        ]
+      },
+      {
+        w:'49–50',
+        tech:'roadmap.sh audit: check every backend + DevOps topic. Fill identified gaps.',
+        mit:'Read MIT 6.824 — Distributed Systems labs: re-read your Raft implementation & extend it',
+        ps:'NeetCode 150: Mock interviews x2/week',
+        book:'Read Memcached at Facebook + ZooKeeper papers',
+        proj:'Chaos-Orchestrator: Set up Chaos Mesh on your local cluster and run stress tests. Intentionally inject socket delays, process exits, and database network splits to test failover.',
+        mastery: [
+          { tag: 'Audit Gap', text: 'roadmap.sh — Audit all target systems architecture nodes to ensure no residual educational blindspots.' },
+          { tag: 'Self-Audit', text: 'Backend Developer Interview Questions — Execute your final full 200+ question diagnostic checklist review.' }
+        ]
+      },
+      {
+        w:'51–52',
+        tech:'Build your capstone project',
+        mit:'Revisit MIT 6.172 performance labs if not completed',
+        ps:'NeetCode 150: Mock interviews x2/week',
+        book:'Final review: re-read your 5 most dog-eared sections across all 3 books',
+        proj:'MILESTONE 5 (NexusDispatch Capstone): Build a real-time distributed geographic ride-dispatch engine. Simulates 10k vehicles streaming spatial updates via WebSockets/gRPC. Employs Redis Geospatial + Uber H3 indexing, partitions drivers via geo-clusters, matches passengers via a Go allocation service, manages distributed state using the Saga pattern across databases, and utilizes pgvector search. Deployed on AWS via Kubernetes, Terraform, and a complete CI/CD GitOps workflow.',
+        mastery: []
+      },
+    ]
+  }
+];
+
+
 
 /* ═══════════════ STATE ═══════════════ */
 let active = 'tracker';
@@ -526,6 +884,13 @@ function updateGlobalProgress() {
           if (trackerState.checkedTasks[`task-${p.id}-${wIdx}-${key}`]) checkedCount++;
         }
       });
+      // Include parallel mastery road tasks in progress counts
+      if (w.mastery && w.mastery.length > 0) {
+        w.mastery.forEach((m, mIdx) => {
+          totalTasks++;
+          if (trackerState.checkedTasks[`task-${p.id}-${wIdx}-mastery-${mIdx}`]) checkedCount++;
+        });
+      }
     });
   });
   const pct = totalTasks>0 ? Math.round((checkedCount/totalTasks)*100) : 0;
@@ -546,6 +911,12 @@ function updateGlobalProgress() {
       ['tech','mit','ps','book','proj'].forEach(key => {
         if(w[key]&&w[key].trim()!==''){pTotal++;if(trackerState.checkedTasks[`task-${p.id}-${wIdx}-${key}`])pChecked++;}
       });
+      if (w.mastery && w.mastery.length > 0) {
+        w.mastery.forEach((m, mIdx) => {
+          pTotal++;
+          if (trackerState.checkedTasks[`task-${p.id}-${wIdx}-mastery-${mIdx}`]) pChecked++;
+        });
+      }
     });
     const pp=pTotal>0?Math.round((pChecked/pTotal)*100):0;
     const mb=document.getElementById(`mini-fill-${p.id}`),mt=document.getElementById(`mini-text-${p.id}`);
@@ -570,20 +941,72 @@ function renderTracker(searchFilter='') {
           if(isChecked) weekCheckedCount++;
           const match=findResourceMatch(text);
           let matchHtml='';
-          if(match){
-            const resId=`res-intel-${taskId}`;
-            matchHtml=`<button class="intel-toggle" onclick="toggleIntel('${resId}',event)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>Resource Intel</button><div id="${resId}" class="intel-box"><div class="intel-header"><span>${match.data.name||match.data.title} (${match.data.badge||'Resource'})</span><span style="color:var(--color-primary);">${match.data.price||'Free Resource'}</span></div><div><b>Primary Role:</b> ${match.data.role||match.data.desc}</div><div style="margin-top:4px;"><b>Syllabus Advice:</b> ${match.data.use||'Follow assigned reading schedules alongside active coding tracks.'}</div></div>`;
-          }
+          if(match){const resId=`res-intel-${taskId}`;matchHtml=`<button class="intel-toggle" onclick="toggleIntel('${resId}',event)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>Resource Intel</button><div id="${resId}" class="intel-box"><div class="intel-header"><span>${match.data.name||match.data.title} (${match.data.badge||'Resource'})</span><span style="color:var(--color-primary);">${match.data.price||'Free Resource'}</span></div><div><b>Primary Role:</b> ${match.data.role||match.data.desc}</div><div style="margin-top:4px;"><b>Syllabus Advice:</b> ${match.data.use||'Follow assigned reading schedules alongside active coding tracks.'}</div></div>`;}
           let blueprintHtml='';
           if(tk.key==='proj'&&PROJECT_BLUEPRINTS[taskId]){const bp=PROJECT_BLUEPRINTS[taskId],bpId=`bp-spec-${taskId}`;blueprintHtml=`<button class="intel-toggle" style="color:#b45309;" onclick="toggleIntel('${bpId}',event)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;stroke:#b45309;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>Project Blueprint Spec</button><div id="${bpId}" class="blueprint-box"><div class="blueprint-header"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="stroke:#854f08;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>Architecture Specification: ${bp.title}</div><div class="blueprint-section"><div class="blueprint-section-title">Expected Architecture:</div><div style="color:var(--color-text-secondary);">${bp.architecture}</div></div><div class="blueprint-section"><div class="blueprint-section-title">Hard Challenges & Edge Cases:</div><div style="color:var(--color-text-secondary);">${bp.challenges}</div></div><div class="blueprint-section"><div class="blueprint-section-title">Validation & Verification:</div><div style="color:var(--color-text-secondary);">${bp.criteria}</div></div></div>`;}
           tasksList.push({id:taskId,label:tk.label,text,isChecked,color:tk.c,bg:tk.b,matchHtml,blueprintHtml});
         }
       });
+
+      // Render parallel mastery road tasks
+      let masteryList = [];
+      if (w.mastery && w.mastery.length > 0) {
+        w.mastery.forEach((m, mIdx) => {
+          weekTotalCount++;
+          const mTaskId = `${idPrefix}-mastery-${mIdx}`;
+          const isMChecked = trackerState.checkedTasks[mTaskId] || false;
+          if (isMChecked) weekCheckedCount++;
+
+          const match = findResourceMatch(m.text);
+          let matchHtml = '';
+          if (match) {
+            const resId = `res-intel-${mTaskId}`;
+            matchHtml = `<button class="intel-toggle" onclick="toggleIntel('${resId}',event)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>Resource Intel</button><div id="${resId}" class="intel-box"><div class="intel-header"><span>${match.data.name||match.data.title}</span><span style="color:var(--color-primary);">${match.data.price||'Free'}</span></div><div><b>Primary Role:</b> ${match.data.role||match.data.desc}</div><div style="margin-top:4px;"><b>Syllabus Advice:</b> ${match.data.use||''}</div></div>`;
+          }
+
+          masteryList.push({
+            id: mTaskId,
+            tag: m.tag,
+            text: m.text,
+            isChecked: isMChecked,
+            matchHtml: matchHtml
+          });
+        });
+      }
+
       const isFullyCompleted=(weekTotalCount>0&&weekCheckedCount===weekTotalCount);
-      const isVisibleBySearch=!searchFilter||['tech','mit','ps','book','proj'].some(k=>w[k]&&w[k].toLowerCase().includes(searchFilter));
+      const isVisibleBySearch=!searchFilter||['tech','mit','ps','book','proj'].some(k=>w[k]&&w[k].toLowerCase().includes(searchFilter)) || (w.mastery && w.mastery.some(m => m.text.toLowerCase().includes(searchFilter)));
       if(isVisibleBySearch) phaseMatchesSearch=true;
       const noteText=trackerState.notes[weekKey]||'', notesVisible=noteText!=='';
-      weeksHtml+=`<div class="week-card ${isFullyCompleted?'fully-completed':''}" id="card-${weekKey}" style="display:${isVisibleBySearch?'block':'none'};"><div class="week-card-header" onclick="toggleWeekCollapse('${weekKey}')"><div class="week-card-title-group"><span class="week-number">Weeks ${w.w}</span><span class="week-comp-badge" id="badge-${weekKey}">${weekCheckedCount}/${weekTotalCount} Complete</span></div><div style="font-size:11px;color:var(--color-text-tertiary);">${isCollapsed?'▼ Expand':'▲ Collapse'}</div></div><div class="week-card-content" id="content-${weekKey}" style="display:${isCollapsed?'none':'block'};"><div class="week-tasks">${tasksList.map(t=>`<div class="task-item ${t.isChecked?'checked':''}" id="item-${t.id}"><div class="task-checkbox-wrapper"><input type="checkbox" class="task-checkbox" id="${t.id}" ${t.isChecked?'checked':''} onchange="handleTaskToggle('${t.id}','${weekKey}')"></div><div class="task-content"><span class="task-label" style="background:${t.bg};color:${t.color}">${t.label}</span><div class="task-text">${t.text}</div>${t.matchHtml}${t.blueprintHtml}</div></div>`).join('')}</div><div class="week-notes-section"><button class="notes-toggle-btn" onclick="toggleWeekNotes('${weekKey}',event)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>${notesVisible?'Close & Save Notes':'Open Notes / Logs'}</button><textarea class="notes-textarea ${notesVisible?'visible':''}" id="notes-${weekKey}" placeholder="Log configuration hurdles, record database schemas, or list systems engineering terms to review..." oninput="saveWeekNotes('${weekKey}',this.value)">${noteText}</textarea></div></div></div>`;
+      
+      // Build Mastery UI block if parallel items exist
+      let masteryLaneHtml = '';
+      if (masteryList.length > 0) {
+        masteryLaneHtml = `
+          <div class="mastery-lane">
+            <div class="mastery-lane-title">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path><line x1="12" y1="2" x2="12" y2="12"></line></svg>
+              CS & FAANG Expansion Lane
+            </div>
+            <div class="mastery-grid">
+              ${masteryList.map(m => `
+                <div class="mastery-card-item ${m.isChecked ? 'checked' : ''}" id="item-${m.id}">
+                  <div class="task-checkbox-wrapper">
+                    <input type="checkbox" class="task-checkbox" id="${m.id}" ${m.isChecked ? 'checked' : ''} onchange="handleTaskToggle('${m.id}','${weekKey}')">
+                  </div>
+                  <div style="flex-grow:1;">
+                    <span class="mastery-badge-tag">${m.tag}</span>
+                    <div class="mastery-text">${m.text}</div>
+                    ${m.matchHtml}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      weeksHtml+=`<div class="week-card ${isFullyCompleted?'fully-completed':''}" id="card-${weekKey}" style="display:${isVisibleBySearch?'block':'none'};"><div class="week-card-header" onclick="toggleWeekCollapse('${weekKey}')"><div class="week-card-title-group"><span class="week-number">Weeks ${w.w}</span><span class="week-comp-badge" id="badge-${weekKey}">${weekCheckedCount}/${weekTotalCount} Complete</span></div><div style="font-size:11px;color:var(--color-text-tertiary);">${isCollapsed?'▼ Expand':'▲ Collapse'}</div></div><div class="week-card-content" id="content-${weekKey}" style="display:${isCollapsed?'none':'block'};"><div class="week-tasks">${tasksList.map(t=>`<div class="task-item ${t.isChecked?'checked':''}" id="item-${t.id}"><div class="task-checkbox-wrapper"><input type="checkbox" class="task-checkbox" id="${t.id}" ${t.isChecked?'checked':''} onchange="handleTaskToggle('${t.id}','${weekKey}')"></div><div class="task-content"><span class="task-label" style="background:${t.bg};color:${t.color}">${t.label}</span><div class="task-text">${t.text}</div>${t.matchHtml}${t.blueprintHtml}</div></div>`).join('')}</div>${masteryLaneHtml}<div class="week-notes-section"><button class="notes-toggle-btn" onclick="toggleWeekNotes('${weekKey}',event)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>${notesVisible?'Close & Save Notes':'Open Notes / Logs'}</button><textarea class="notes-textarea ${notesVisible?'visible':''}" id="notes-${weekKey}" placeholder="Log configuration hurdles, record database schemas, or list systems engineering terms to review..." oninput="saveWeekNotes('${weekKey}',this.value)">${noteText}</textarea></div></div></div>`;
     });
     if(searchFilter===''||phaseMatchesSearch){html+=`<div class="phase-section"><div class="phase-header"><span class="phase-badge" style="background:${p.bg};color:${p.tc}">${p.label} · ${p.sub}</span><div class="phase-desc">${p.desc}</div><div class="phase-progress-mini"><div class="phase-progress-mini-bar"><div class="phase-progress-mini-fill" id="mini-fill-${p.id}"></div></div><span id="mini-text-${p.id}">0% complete</span></div></div><div class="weeks-container">${weeksHtml}</div></div>`;}
   });
